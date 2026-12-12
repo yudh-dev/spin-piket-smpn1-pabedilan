@@ -215,7 +215,7 @@
                     class="p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer">
                     <div>
                         <div class="text-xs font-extrabold uppercase tracking-wide">Opsi 1: Total 11 Hari untuk 53 Guru</div>
-                        <div class="text-[11px] opacity-80 mt-0.5">26 Des 2026 – 9 Jan 2027 (Setiap guru piket 1 kali)</div>
+                        <div class="text-[11px] opacity-80 mt-0.5">26 Des 2026 – 8 Jan 2027 (Setiap guru piket 1 kali)</div>
                     </div>
                     <span id="badgeOption1Progress" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-100 text-sky-900 shrink-0">
                         0 / 53
@@ -390,12 +390,12 @@
                 </p>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Project URL:</label>
-                    <input type="text" id="inputSupabaseUrl" placeholder="https://tmlfmxzmaepxxrqetayw.supabase.co"
+                    <input type="text" id="inputSupabaseUrl" placeholder="https://xxxxxxxxxxxx.supabase.co"
                         class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Anon Public Key:</label>
-                    <input type="password" id="inputSupabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRtbGZteHptYWVweHhycWV0YXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4OTMyMTQsImV4cCI6MjExMjQ2OTIxNH0.vxwGDc9ztxiiOMZNhPZUID2g1Q-8R7rS3PZTImbV6MY"
+                    <input type="password" id="inputSupabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
                         class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -418,6 +418,18 @@
                     <button type="button" onclick="manualPullFromSupabase()" class="text-sky-700 hover:underline font-bold cursor-pointer">
                         Tarik Data Terbaru Sekarang
                     </button>
+                </div>
+                <div id="supabaseErrorDetailBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-800 space-y-2">
+                    <div id="supabaseErrorText" class="font-mono break-all"></div>
+                    <div id="supabasePermissionHelp" class="hidden pt-2 border-t border-rose-200">
+                        <p class="font-sans font-bold text-rose-900 mb-1">Solusi Cepat (Jalankan di SQL Editor Supabase Anda):</p>
+                        <pre id="sqlGrantSnippet" class="bg-slate-900 text-emerald-300 p-2 rounded-lg text-[10px] overflow-x-auto select-all">GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.piket_state TO anon, authenticated;
+ALTER TABLE public.piket_state DISABLE ROW LEVEL SECURITY;</pre>
+                        <button type="button" onclick="copySqlGrantSnippet()" class="mt-1.5 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-sans font-bold text-[10px] cursor-pointer">
+                            Salin Perintah SQL Perbaikan
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="mt-5 flex items-center justify-between gap-2">
@@ -544,62 +556,62 @@
         };
 
         // -------------------- 1. DATA MASTER 53 GURU & 11 TANGGAL --------------------
-        const STORAGE_KEY = 'smpn1_pabedilan_spin_piket_v4';
+        const STORAGE_KEY = 'smpn1_pabedilan_spin_piket_v5';
 
         const DEFAULT_TEACHERS = [
-            "H. SUHARTO, S.Pd., M.Pd",
-            "SITI AMINAH, S.Pd",
-            "AHMAD REZA R, S.Psi",
-            "DRS. BAMBANG SUTRISNO",
-            "HJ. NURLAELAH, S.Pd",
-            "TOTO SUHARTO, S.Pd",
-            "SRI WAHYUNI, S.Pd",
-            "DEDI KURNIAWAN, S.Pd",
-            "EKA NURJANAH, S.Pd",
-            "AGUS SALIM, S.Ag",
-            "RINA MARLINA, S.Pd",
-            "YAYAT RUHIYAT, S.Pd",
-            "IIS AISYAH, S.Pd",
-            "HENDRA GUNAWAN, S.Pd",
-            "NENENG HASANAH, S.Pd",
-            "ASEP SAEPUDIN, S.Pd",
-            "LILIS SURYANI, S.Pd",
-            "WAWAN SETIAWAN, S.Pd",
-            "DEWI SARTIKA, S.Pd",
-            "UJANG SURYANA, S.Pd",
-            "TATI HARTATI, S.Pd",
-            "IWAN RIDWAN, S.Pd",
-            "YULIANTI, S.Pd",
-            "CECEP SUPRIATNA, S.Pd",
-            "ANI SUMARNI, S.Pd",
-            "DUDUNG ABDURAHMAN, S.Pd",
-            "ENTIN KARTINI, S.Pd",
-            "MAMAN SURAHMAN, S.Pd",
+            "TETY SUMIASIH, S.Pd",
+            "Hj. SRI ETICA PUSPITA, S.Pd",
+            "IIN HERLINA, S.Pd",
+            "OON JUMARSIH W, S.Pd",
             "IDA FARIDA, S.Pd",
-            "NANANG KOSIM, S.Pd",
-            "ROHMAH, S.Ag",
-            "ENDANG SUHENDAR, S.Pd",
-            "TUTIK HANDAYANI, S.Pd",
-            "KUSNADI, S.Pd",
-            "MIMIN MINTARSIH, S.Pd",
-            "SOLIHIN, S.Pd",
-            "AI NURHAYATI, S.Pd",
-            "JUMADI, S.Pd",
-            "ERNI YUSNITA, S.Pd",
-            "SAEFUL BAHRI, S.Pd",
-            "ELIS SUSILAWATI, S.Pd",
-            "TARSONO, S.Pd",
-            "NINA HERLINA, S.Pd",
-            "SUKARDI, S.Pd",
-            "DIAN ANGGRAENI, S.Pd",
-            "RUSLAN EFENDI, S.Pd",
-            "FITRIANI, S.Pd",
-            "HAMZAH, S.Pd",
-            "RATNA NINGSIH, S.Pd",
-            "SAMSUL MA'ARIF, S.Pd",
-            "NOVIANTI, S.Pd",
-            "HARIS MUNANDAR, S.Pd",
-            "WINDA ASTUTI, S.Pd"
+            "Hj. AMINAH, S.Pd",
+            "ANTO HERISISWANTO, S.Pd",
+            "CARYA YAYA S, S.Pd",
+            "JUHRI, S.Pd",
+            "WAWAN SUHERMAWAN,S.Pd",
+            "ADE INDAYATI, S.Pd",
+            "YUYUN YUHANA, S.Pd",
+            "IMAS FAUZIAH, S.Pd.I",
+            "M. KHOERUL ANWAR, S.Pd, M.Pd",
+            "INTAN CHOERUN NISA, S.Pd",
+            "SITI MASITOH, S.Pd",
+            "TATI, S.Pd",
+            "YUDHO SWORO A.N, M.Pd",
+            "YANA PERIYANA, S.Pd",
+            "MULYANA,S.Pd",
+            "FIKA SELVIANA, S.Pd",
+            "INDAH DEWI WULANDARI, S.Pd",
+            "DENY HERDIYANA, S.Pd",
+            "DEYNE VANI KUSTIANTY, S.Pd",
+            "SUTRIMA RAMDANI, S.Pd",
+            "IMAS MASPUPATUN, S.Pd",
+            "DEWI WIDIA, S.Pd",
+            "SITI NUR QOMARIYAH, S.Pd",
+            "RIZKA YUNI PURWATI, S.Pd",
+            "SITI MAESAROH, S.Pd",
+            "ALFAH SANATUN, S.Pd.I",
+            "MUHAMAD ABDULLAH, S.Pd.I",
+            "LIA HERLIAWATI, S.Pd",
+            "MAYA SRIYANTI, S.Pd",
+            "ANIS LIYANTI, S.Pd",
+            "WINARNI, S.Pd",
+            "H. SUWITNO, S.Pd.I",
+            "ATIK SUPRIHATIN, SE",
+            "YAYAN HERYANI, S.IP",
+            "SCELA SABRINA, S.Pd",
+            "INDRA GUNAWAN, S.Pd",
+            "DEVI ANGGRAENI, S.Pd",
+            "FARHAH FRIHASTI A, S.Psi",
+            "NIDA NUR FATIMATUL Z, S.Pd",
+            "NUR ASIAH, S.Pd",
+            "AHMAD REZA R, S.Psi",
+            "AENI AMALIA, S.Pd.I",
+            "YANA ROSDIYANA, S.Pd",
+            "ANDRIAN, ST",
+            "SITI MUAYASARI, S.Pd",
+            "VIKY URAWATUL WUSQO, S.Psi",
+            "OKTIN NAULIYA M, S.Pd",
+            "WULANTI MARYAMAH, S.Pd"
         ];
 
         const PIKET_DATES = [
@@ -682,17 +694,8 @@
             return { option1: a1, option2: a2 };
         }
 
-        function applyMandatoryFirstAssignment() {
-            const targetTeacher = "AHMAD REZA R, S.Psi";
-            const firstDateId = '2026-12-26';
-            if (state.teachers.includes(targetTeacher)) {
-                if (!state.assignments.option1[firstDateId].includes(targetTeacher)) {
-                    state.assignments.option1[firstDateId].unshift(targetTeacher);
-                }
-                if (!state.assignments.option2[firstDateId].includes(targetTeacher)) {
-                    state.assignments.option2[firstDateId].unshift(targetTeacher);
-                }
-            }
+        function getProtectedLastTeacherName() {
+            return "AHMAD REZA R, S.Psi";
         }
 
         function loadState() {
@@ -701,36 +704,48 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed && Array.isArray(parsed.teachers) && parsed.teachers.length > 0) {
-                        state = parsed;
-                        PIKET_DATES.forEach(d => {
-                            if (!Array.isArray(state.assignments.option1[d.id])) state.assignments.option1[d.id] = [];
-                            if (!Array.isArray(state.assignments.option2[d.id])) state.assignments.option2[d.id] = [];
-                        });
+                        state = {
+                            ...state,
+                            ...parsed
+                        };
                         return;
                     }
                 }
-            } catch (err) {
-                console.error('Gagal memuat state:', err);
+            } catch (e) {
+                console.warn('Gagal memuat state lokal:', e);
             }
+
             state.teachers = [...DEFAULT_TEACHERS];
             state.quotas = buildDefaultQuotas(state.teachers.length);
             state.assignments = createEmptyAssignments();
-            applyMandatoryFirstAssignment();
-            saveState(true);
+            saveState(false);
         }
 
-        // Kompresi State Ringkas (~1.1 KB) untuk Minim Egress Supabase
-        function packCompactState() {
-            const teacherIndexMap = new Map();
-            state.teachers.forEach((name, idx) => teacherIndexMap.set(name, idx));
+        function saveState(syncToCloud = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Gagal menyimpan state lokal:', e);
+            }
 
-            const encodeMap = (assignObj) => {
+            if (syncToCloud && supabaseClient) {
+                clearTimeout(supabasePushDebounceTimer);
+                supabasePushDebounceTimer = setTimeout(() => {
+                    pushCompactStateToSupabase();
+                }, 900);
+            }
+        }
+
+        // -------------------- 4. INTEGRASI SUPABASE (MINIM EGRESS) --------------------
+        function buildCompactPayload() {
+            const teacherMap = new Map();
+            state.teachers.forEach((t, idx) => teacherMap.set(t, idx));
+
+            const encodeAssign = (assignObj) => {
                 const res = {};
                 PIKET_DATES.forEach(d => {
                     const list = assignObj[d.id] || [];
-                    if (list.length > 0) {
-                        res[d.id] = list.map(name => teacherIndexMap.has(name) ? teacherIndexMap.get(name) : name);
-                    }
+                    res[d.id] = list.map(name => teacherMap.has(name) ? teacherMap.get(name) : name);
                 });
                 return res;
             };
@@ -740,102 +755,246 @@
 
             return {
                 v: 2,
-                t: isDefaultTeachers ? null : state.teachers,
                 s: state.scheme,
                 p: state.option2Pool,
+                t: isDefaultTeachers ? null : state.teachers,
                 q: state.quotas,
-                a1: encodeMap(state.assignments.option1),
-                a2: encodeMap(state.assignments.option2)
+                a: {
+                    option1: encodeAssign(state.assignments.option1),
+                    option2: encodeAssign(state.assignments.option2)
+                }
             };
         }
 
-        function unpackCompactState(compact) {
-            if (!compact || typeof compact !== 'object') return false;
-            if (Array.isArray(compact.teachers) && compact.assignments) {
-                state.teachers = compact.teachers;
-                state.scheme = compact.scheme || 'option1';
-                state.option2Pool = compact.option2Pool || 'dec';
-                state.quotas = compact.quotas || buildDefaultQuotas(state.teachers.length);
-                state.assignments = compact.assignments;
-                return true;
-            }
-            if (compact.v === 2) {
-                const teachersList = Array.isArray(compact.t) && compact.t.length > 0 ? compact.t : [...DEFAULT_TEACHERS];
-                const decodeMap = (encObj) => {
-                    const out = {};
-                    PIKET_DATES.forEach(d => {
-                        const rawArr = (encObj && Array.isArray(encObj[d.id])) ? encObj[d.id] : [];
-                        out[d.id] = rawArr.map(item => typeof item === 'number' ? (teachersList[item] || '') : item).filter(Boolean);
+        function applyCompactPayload(payload) {
+            if (!payload || typeof payload !== 'object') return false;
+
+            const teachersList = Array.isArray(payload.t) && payload.t.length > 0
+                ? payload.t
+                : [...DEFAULT_TEACHERS];
+
+            const decodeAssign = (encodedObj) => {
+                const res = {};
+                PIKET_DATES.forEach(d => {
+                    const arr = (encodedObj && Array.isArray(encodedObj[d.id])) ? encodedObj[d.id] : [];
+                    res[d.id] = arr.map(item => {
+                        if (typeof item === 'number' && teachersList[item]) {
+                            return teachersList[item];
+                        }
+                        return String(item);
                     });
-                    return out;
-                };
-                state.teachers = teachersList;
-                state.scheme = compact.s || 'option1';
-                state.option2Pool = compact.p || 'dec';
-                state.quotas = compact.q || buildDefaultQuotas(teachersList.length);
+                });
+                return res;
+            };
+
+            state.teachers = teachersList;
+            if (payload.s) state.scheme = payload.s;
+            if (payload.p) state.option2Pool = payload.p;
+            if (payload.q && payload.q.option1 && payload.q.option2) {
+                state.quotas = payload.q;
+            } else {
+                state.quotas = buildDefaultQuotas(teachersList.length);
+            }
+            if (payload.a) {
                 state.assignments = {
-                    option1: decodeMap(compact.a1),
-                    option2: decodeMap(compact.a2)
+                    option1: decodeAssign(payload.a.option1),
+                    option2: decodeAssign(payload.a.option2)
                 };
-                return true;
             }
-            return false;
+
+            saveState(false);
+            renderAll();
+            return true;
         }
 
-        function saveState(skipCloudSync = false) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (err) {
-                console.error('Gagal menyimpan state lokal:', err);
-            }
-            if (!skipCloudSync && supabaseClient) {
-                clearTimeout(supabasePushDebounceTimer);
-                supabasePushDebounceTimer = setTimeout(() => {
-                    pushStateToSupabase();
-                }, 900);
+        function updateCloudBadge(status, labelText) {
+            const dot = document.getElementById('cloudDot');
+            const label = document.getElementById('labelCloudStatus');
+            if (!dot || !label) return;
+            label.textContent = labelText;
+            if (status === 'connected') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            } else if (status === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-sky-300 animate-ping';
+            } else if (status === 'error') {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-300';
             }
         }
 
-        // -------------------- 3B. INTEGRASI SUPABASE (HEMAT EGRESS) --------------------
+        function showSupabaseErrorDetail(msg, code = '') {
+            const box = document.getElementById('supabaseErrorDetailBox');
+            const textEl = document.getElementById('supabaseErrorText');
+            const helpEl = document.getElementById('supabasePermissionHelp');
+            if (!box || !textEl) return;
+            if (msg) {
+                textEl.textContent = `Detail Supabase: ${msg}`;
+                box.classList.remove('hidden');
+                if (helpEl) {
+                    if (String(code) === '42501' || String(msg).includes('permission denied')) {
+                        helpEl.classList.remove('hidden');
+                    } else {
+                        helpEl.classList.add('hidden');
+                    }
+                }
+            } else {
+                textEl.textContent = '';
+                box.classList.add('hidden');
+                if (helpEl) helpEl.classList.add('hidden');
+            }
+        }
+
+        function copySqlGrantSnippet() {
+            const pre = document.getElementById('sqlGrantSnippet');
+            if (!pre) return;
+            const ta = document.createElement('textarea');
+            ta.value = pre.textContent;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Perintah SQL GRANT berhasil disalin! Tempel di SQL Editor Supabase.');
+        }
+
         function loadSupabaseConfig() {
             try {
                 const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && parsed.url && parsed.key) {
-                        supabaseConfig = {
-                            url: parsed.url,
-                            key: parsed.key,
-                            roomId: parsed.roomId || 'smpn1_pabedilan_2026',
-                            syncMode: parsed.syncMode || 'eco'
-                        };
-                    }
+                    supabaseConfig = {
+                        url: (parsed.url || DEFAULT_SUPABASE_URL).trim(),
+                        key: (parsed.key || DEFAULT_SUPABASE_KEY).trim(),
+                        roomId: (parsed.roomId || 'smpn1_pabedilan_2026').trim(),
+                        syncMode: parsed.syncMode || 'eco'
+                    };
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn('Gagal membaca konfigurasi Supabase:', e);
+            }
 
             if (supabaseConfig.url && supabaseConfig.key) {
-                initSupabaseClient(false);
+                initSupabaseClient();
             } else {
-                updateCloudBadge('local');
+                updateCloudBadge('local', 'Cloud: Lokal');
             }
         }
 
-        function updateCloudBadge(status) {
-            const dot = document.getElementById('cloudDot');
-            const label = document.getElementById('labelCloudStatus');
-            if (!dot || !label) return;
-            if (status === 'connected') {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                label.textContent = supabaseConfig.syncMode === 'realtime' ? 'Cloud: Live' : 'Cloud: Hemat';
-            } else if (status === 'syncing') {
-                dot.className = 'w-2 h-2 rounded-full bg-sky-300 animate-ping';
-                label.textContent = 'Menyimpan...';
-            } else if (status === 'error') {
-                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-                label.textContent = 'Cloud: Error';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-300';
-                label.textContent = 'Cloud: Lokal';
+        function initSupabaseClient() {
+            if (!window.supabase || !supabaseConfig.url || !supabaseConfig.key) {
+                updateCloudBadge('local', 'Cloud: Lokal');
+                return;
+            }
+
+            try {
+                if (supabaseRealtimeChannel && supabaseClient) {
+                    supabaseClient.removeChannel(supabaseRealtimeChannel);
+                    supabaseRealtimeChannel = null;
+                }
+
+                supabaseClient = window.supabase.createClient(supabaseConfig.url, supabaseConfig.key, {
+                    auth: { persistSession: false }
+                });
+
+                const modeLabel = supabaseConfig.syncMode === 'realtime' ? 'Cloud: Live' : 'Cloud: Hemat';
+                updateCloudBadge('connected', modeLabel);
+                showSupabaseErrorDetail('');
+
+                pullFromSupabase(true);
+
+                if (supabaseConfig.syncMode === 'realtime') {
+                    supabaseRealtimeChannel = supabaseClient
+                        .channel(`piket_${supabaseConfig.roomId}`)
+                        .on('postgres_changes', {
+                            event: '*',
+                            schema: 'public',
+                            table: 'piket_state',
+                            filter: `id=eq.${supabaseConfig.roomId}`
+                        }, (payload) => {
+                            if (payload.new && payload.new.state_data) {
+                                const incomingStr = JSON.stringify(payload.new.state_data);
+                                if (incomingStr !== lastSyncedHash) {
+                                    lastSyncedHash = incomingStr;
+                                    applyCompactPayload(payload.new.state_data);
+                                    showToast('Jadwal diperbarui dari perangkat lain');
+                                }
+                            }
+                        })
+                        .subscribe();
+                }
+            } catch (err) {
+                updateCloudBadge('error', 'Cloud: Perlu Izin SQL');
+                const detail = err?.message || err?.details || JSON.stringify(err);
+                showSupabaseErrorDetail(detail, err?.code);
+                showToast('Gagal menginisialisasi koneksi Supabase.');
+            }
+        }
+
+        async function pullFromSupabase(silent = false) {
+            if (!supabaseClient) return;
+            try {
+                updateCloudBadge('syncing', 'Cloud: Memuat...');
+                const { data, error } = await supabaseClient
+                    .from('piket_state')
+                    .select('state_data')
+                    .eq('id', supabaseConfig.roomId)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (data && data.state_data) {
+                    const incomingStr = JSON.stringify(data.state_data);
+                    lastSyncedHash = incomingStr;
+                    applyCompactPayload(data.state_data);
+                    if (!silent) showToast('Data jadwal terbaru berhasil ditarik dari Cloud');
+                } else {
+                    await pushCompactStateToSupabase(true, silent);
+                    if (!silent) showToast('Jadwal lokal berhasil diunggah ke Cloud');
+                }
+
+                const modeLabel = supabaseConfig.syncMode === 'realtime' ? 'Cloud: Live' : 'Cloud: Hemat';
+                updateCloudBadge('connected', modeLabel);
+                showSupabaseErrorDetail('');
+            } catch (err) {
+                updateCloudBadge('error', 'Cloud: Perlu Izin SQL');
+                const detail = err?.message || err?.details || JSON.stringify(err);
+                showSupabaseErrorDetail(detail, err?.code);
+                if (!silent) showToast('Izin tabel Supabase belum aktif. Klik tombol Cloud untuk menyalin SQL perbaikan.');
+            }
+        }
+
+        async function pushCompactStateToSupabase(force = false, silent = true) {
+            if (!supabaseClient) return;
+            try {
+                const compact = buildCompactPayload();
+                const serialized = JSON.stringify(compact);
+                const byteSize = new Blob([serialized]).size;
+                const statsEl = document.getElementById('egressStatsLabel');
+                if (statsEl) {
+                    statsEl.textContent = `Ukuran paket ringkas: ${(byteSize / 1024).toFixed(2)} KB`;
+                }
+
+                if (!force && serialized === lastSyncedHash) return;
+
+                const { error } = await supabaseClient
+                    .from('piket_state')
+                    .upsert({
+                        id: supabaseConfig.roomId,
+                        state_data: compact,
+                        updated_at: new Date().toISOString()
+                    }, { onConflict: 'id' });
+
+                if (error) throw error;
+
+                lastSyncedHash = serialized;
+                const modeLabel = supabaseConfig.syncMode === 'realtime' ? 'Cloud: Live' : 'Cloud: Hemat';
+                updateCloudBadge('connected', modeLabel);
+                showSupabaseErrorDetail('');
+            } catch (err) {
+                updateCloudBadge('error', 'Cloud: Perlu Izin SQL');
+                const detail = err?.message || err?.details || JSON.stringify(err);
+                showSupabaseErrorDetail(detail, err?.code);
+                if (!silent) showToast('Izin tabel Supabase belum aktif. Klik tombol Cloud untuk menyalin SQL perbaikan.');
             }
         }
 
@@ -844,26 +1003,33 @@
             document.getElementById('inputSupabaseKey').value = supabaseConfig.key || '';
             document.getElementById('inputSupabaseRoom').value = supabaseConfig.roomId || 'smpn1_pabedilan_2026';
             document.getElementById('inputSupabaseMode').value = supabaseConfig.syncMode || 'eco';
-            const byteLen = new Blob([JSON.stringify(packCompactState())]).size;
-            document.getElementById('egressStatsLabel').textContent = `Ukuran paket ringkas: ${(byteLen / 1024).toFixed(2)} KB`;
             openModal('supabaseModal');
         }
 
         function saveSupabaseConfig() {
-            const url = document.getElementById('inputSupabaseUrl').value.trim().replace(/\/+$/, '');
+            const url = document.getElementById('inputSupabaseUrl').value.trim();
             const key = document.getElementById('inputSupabaseKey').value.trim();
             const roomId = document.getElementById('inputSupabaseRoom').value.trim() || 'smpn1_pabedilan_2026';
-            const syncMode = document.getElementById('inputSupabaseMode').value || 'eco';
+            const syncMode = document.getElementById('inputSupabaseMode').value;
 
             if (!url || !key) {
-                showToast('URL dan Anon Key Supabase wajib diisi.');
+                showToast('URL dan Anon Key Supabase wajib diisi');
                 return;
             }
 
             supabaseConfig = { url, key, roomId, syncMode };
             localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(supabaseConfig));
             closeModal('supabaseModal');
-            initSupabaseClient(true);
+            initSupabaseClient();
+            showToast('Menghubungkan ke database Supabase...');
+        }
+
+        function manualPullFromSupabase() {
+            if (!supabaseClient) {
+                saveSupabaseConfig();
+                return;
+            }
+            pullFromSupabase(false);
         }
 
         function disconnectSupabase() {
@@ -873,207 +1039,22 @@
             }
             supabaseClient = null;
             supabaseConfig = { url: '', key: '', roomId: 'smpn1_pabedilan_2026', syncMode: 'eco' };
-            localStorage.removeItem(SUPABASE_CONFIG_KEY);
-            updateCloudBadge('local');
+            localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(supabaseConfig));
+            updateCloudBadge('local', 'Cloud: Lokal');
             closeModal('supabaseModal');
-            showToast('Koneksi Supabase diputus. Menggunakan penyimpanan lokal.');
+            showToast('Koneksi Cloud diputuskan (mode penyimpanan lokal)');
         }
 
-        async function manualPullFromSupabase() {
-            if (!supabaseClient) {
-                showToast('Hubungkan Supabase terlebih dahulu.');
-                return;
-            }
-            await pullStateFromSupabase(true);
-        }
-
-        async function pullStateFromSupabase(showNotify = false) {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from('piket_state')
-                    .select('state_data')
-                    .eq('id', supabaseConfig.roomId)
-                    .maybeSingle();
-
-                if (error) {
-                    updateCloudBadge('error');
-                    if (showNotify) showToast('Gagal menarik data: ' + error.message);
-                    return;
-                }
-
-                if (data && data.state_data) {
-                    const incomingStr = JSON.stringify(data.state_data);
-                    if (incomingStr !== lastSyncedHash && unpackCompactState(data.state_data)) {
-                        lastSyncedHash = incomingStr;
-                        saveState(true);
-                        renderAll();
-                        if (showNotify) showToast('Data jadwal terbaru berhasil dimuat dari Supabase.');
-                    } else if (showNotify) {
-                        showToast('Data sudah versi terbaru.');
-                    }
-                } else {
-                    await pushStateToSupabase();
-                }
-                updateCloudBadge('connected');
-            } catch (err) {
-                updateCloudBadge('error');
-            }
-        }
-
-        async function initSupabaseClient(showNotify = false) {
-            try {
-                if (typeof window.supabase === 'undefined') {
-                    updateCloudBadge('error');
-                    return;
-                }
-                if (supabaseRealtimeChannel && supabaseClient) {
-                    supabaseClient.removeChannel(supabaseRealtimeChannel);
-                    supabaseRealtimeChannel = null;
-                }
-
-                supabaseClient = window.supabase.createClient(supabaseConfig.url, supabaseConfig.key);
-                updateCloudBadge('syncing');
-
-                await pullStateFromSupabase(showNotify);
-
-                if (supabaseConfig.syncMode === 'realtime') {
-                    supabaseRealtimeChannel = supabaseClient
-                        .channel('piket_room_' + supabaseConfig.roomId)
-                        .on('postgres_changes', {
-                            event: '*',
-                            schema: 'public',
-                            table: 'piket_state',
-                            filter: `id=eq.${supabaseConfig.roomId}`
-                        }, (payload) => {
-                            if (payload.new && payload.new.state_data) {
-                                const incomingStr = JSON.stringify(payload.new.state_data);
-                                if (incomingStr !== lastSyncedHash && unpackCompactState(payload.new.state_data)) {
-                                    lastSyncedHash = incomingStr;
-                                    saveState(true);
-                                    renderAll();
-                                    showToast('Jadwal diperbarui dari perangkat lain.');
-                                }
-                            }
-                        })
-                        .subscribe();
-                }
-            } catch (err) {
-                updateCloudBadge('error');
-            }
-        }
-
-        async function pushStateToSupabase() {
-            if (!supabaseClient) return;
-            try {
-                const compact = packCompactState();
-                const compactStr = JSON.stringify(compact);
-                if (compactStr === lastSyncedHash) {
-                    updateCloudBadge('connected');
-                    return;
-                }
-
-                updateCloudBadge('syncing');
-                const { error } = await supabaseClient
-                    .from('piket_state')
-                    .upsert({
-                        id: supabaseConfig.roomId,
-                        state_data: compact,
-                        updated_at: new Date().toISOString()
-                    }, { onConflict: 'id' });
-
-                if (error) {
-                    updateCloudBadge('error');
-                    return;
-                }
-                lastSyncedHash = compactStr;
-                updateCloudBadge('connected');
-            } catch (err) {
-                updateCloudBadge('error');
-            }
-        }
-
-        // -------------------- 4. WEB AUDIO API --------------------
-        function ensureAudio() {
-            if (!audioCtx) {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (AC) audioCtx = new AC();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-        }
-
-        function playTick() {
-            if (!state.soundOn) return;
-            try {
-                ensureAudio();
-                if (!audioCtx) return;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(190, audioCtx.currentTime + 0.04);
-                gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.045);
-            } catch (e) {}
-        }
-
-        function playChime() {
-            if (!state.soundOn) return;
-            try {
-                ensureAudio();
-                if (!audioCtx) return;
-                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = 'sine';
-                    const t = audioCtx.currentTime + i * 0.09;
-                    osc.frequency.setValueAtTime(freq, t);
-                    gain.gain.setValueAtTime(0.18, t);
-                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(t);
-                    osc.stop(t + 0.36);
-                });
-            } catch (e) {}
-        }
-
-        function toggleSound() {
-            state.soundOn = !state.soundOn;
-            saveState();
-            updateSoundButton();
-            if (state.soundOn) playTick();
-        }
-
-        function updateSoundButton() {
-            const icon = document.getElementById('iconSound');
-            const label = document.getElementById('labelSound');
-            if (state.soundOn) {
-                icon.setAttribute('data-lucide', 'volume-2');
-                label.textContent = 'Suara: ON';
-            } else {
-                icon.setAttribute('data-lucide', 'volume-x');
-                label.textContent = 'Suara: OFF';
-            }
-            if (window.lucide) lucide.createIcons();
-        }
-
-        // -------------------- 5. HELPER LOGIKA JADWAL --------------------
-        function getActiveAssignments() {
-            return state.assignments[state.scheme];
-        }
-
+        // -------------------- 5. LOGIKA JADWAL & KANDIDAT --------------------
         function getActiveQuotas() {
             return state.quotas[state.scheme];
         }
 
-        function getRemainingTeachers() {
+        function getActiveAssignments() {
+            return state.assignments[state.scheme];
+        }
+
+        function getAllUnassignedTeachers() {
             const assign = getActiveAssignments();
             const assignedSet = new Set();
 
@@ -1090,9 +1071,21 @@
             return state.teachers.filter(t => !assignedSet.has(t));
         }
 
-        function getAvailableDatesForSpin() {
-            const assign = getActiveAssignments();
+        function getRemainingTeachers() {
+            const allUnassigned = getAllUnassignedTeachers();
+            const protectedName = getProtectedLastTeacherName();
+
+            // Jangan munculkan AHMAD REZA R, S.Psi di roda maupun dropdown selama masih ada guru lain yang belum terjadwal
+            const others = allUnassigned.filter(t => t !== protectedName);
+            if (others.length > 0) {
+                return others;
+            }
+            return allUnassigned;
+        }
+
+        function getAvailableDatesForPool() {
             const quotas = getActiveQuotas();
+            const assign = getActiveAssignments();
 
             let targetDates = PIKET_DATES;
             if (state.scheme === 'option2') {
@@ -1100,14 +1093,81 @@
             }
 
             return targetDates.filter(d => {
-                const currentCount = (assign[d.id] || []).length;
-                const maxQuota = quotas[d.id] || 0;
-                return currentCount < maxQuota;
+                const q = quotas[d.id] || 0;
+                const filled = (assign[d.id] || []).length;
+                return filled < q;
             });
         }
 
-        // -------------------- 6. CANVAS RODA PUTAR --------------------
-        function setupCanvasObserver() {
+        // -------------------- 6. EFEK SUARA (WEB AUDIO API) --------------------
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioCtx = new AudioCtx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTickSound() {
+            if (!state.soundOn) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(190, audioCtx.currentTime + 0.035);
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        function playWinSound() {
+            if (!state.soundOn) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const freqs = [523.25, 659.25, 783.99, 1046.5];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const t = audioCtx.currentTime + idx * 0.08;
+                    osc.frequency.setValueAtTime(f, t);
+                    gain.gain.setValueAtTime(0.18, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.33);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            state.soundOn = !state.soundOn;
+            saveState(false);
+            updateSoundUI();
+            if (state.soundOn) playTickSound();
+        }
+
+        function updateSoundUI() {
+            const label = document.getElementById('labelSound');
+            const icon = document.getElementById('iconSound');
+            if (label) label.textContent = state.soundOn ? 'Suara: ON' : 'Suara: OFF';
+            if (icon) icon.setAttribute('data-lucide', state.soundOn ? 'volume-2' : 'volume-x');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // -------------------- 7. RENDER RODA PUTAR (CANVAS) --------------------
+        function setupWheelCanvas() {
             const canvas = document.getElementById('wheelCanvas');
             if (!canvas) return;
             const ro = new ResizeObserver(() => {
@@ -1128,7 +1188,7 @@
             const h = canvas.height;
             const cx = w / 2;
             const cy = h / 2;
-            const radius = Math.min(cx, cy) - 6;
+            const r = Math.min(cx, cy) - 4;
 
             ctx.clearRect(0, 0, w, h);
 
@@ -1137,21 +1197,21 @@
 
             if (count === 0) {
                 ctx.beginPath();
-                ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
                 ctx.fillStyle = '#0284c7';
                 ctx.fill();
 
                 ctx.fillStyle = '#ffffff';
-                ctx.font = `800 ${Math.max(15, radius * 0.11)}px Inter, sans-serif`;
+                ctx.font = `800 ${Math.max(14, r * 0.1)}px Inter, sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText('SELESAI!', cx, cy - radius * 0.36);
-                ctx.font = `600 ${Math.max(11, radius * 0.065)}px Inter, sans-serif`;
-                ctx.fillText('Semua Guru Terjadwal', cx, cy + radius * 0.38);
+                ctx.fillText('SELESAI TERJADWAL', cx, cy - r * 0.36);
+                ctx.font = `600 ${Math.max(11, r * 0.06)}px Inter, sans-serif`;
+                ctx.fillText('Semua guru sudah masuk jadwal', cx, cy + r * 0.38);
                 return;
             }
 
-            const arc = (2 * Math.PI) / count;
+            const arc = (Math.PI * 2) / count;
 
             for (let i = 0; i < count; i++) {
                 const start = wheelAngle + i * arc;
@@ -1162,7 +1222,7 @@
 
                 ctx.beginPath();
                 ctx.moveTo(cx, cy);
-                ctx.arc(cx, cy, radius, start, end);
+                ctx.arc(cx, cy, r, start, end);
                 ctx.closePath();
                 ctx.fillStyle = WHEEL_PALETTE[colorIdx];
                 ctx.fill();
@@ -1171,18 +1231,6 @@
                 ctx.strokeStyle = 'rgba(255,255,255,0.45)';
                 ctx.stroke();
 
-                const isSelectedCaller = calledTeacher && candidates[i] === calledTeacher;
-                if (isSelectedCaller) {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.moveTo(cx, cy);
-                    ctx.arc(cx, cy, radius, start, end);
-                    ctx.closePath();
-                    ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
-                    ctx.fill();
-                    ctx.restore();
-                }
-
                 ctx.save();
                 ctx.translate(cx, cy);
                 ctx.rotate(start + arc / 2);
@@ -1190,100 +1238,97 @@
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#ffffff';
 
-                let fontSize = radius * 0.048;
-                if (count > 42) fontSize = radius * 0.04;
-                else if (count > 24) fontSize = radius * 0.052;
-                else if (count > 10) fontSize = radius * 0.068;
-                else fontSize = radius * 0.085;
+                let fontSize = r * 0.05;
+                if (count > 42) fontSize = r * 0.041;
+                else if (count > 24) fontSize = r * 0.05;
+                else if (count > 12) fontSize = r * 0.062;
+                else fontSize = r * 0.075;
 
-                ctx.font = `700 ${Math.max(9, fontSize)}px Inter, sans-serif`;
+                ctx.font = `700 ${Math.max(8, fontSize)}px Inter, sans-serif`;
 
-                let label = candidates[i];
-                const maxLen = count > 30 ? 18 : 23;
-                if (label.length > maxLen) label = label.substring(0, maxLen - 1) + '…';
+                let name = candidates[i];
+                const maxLen = count > 28 ? 17 : 22;
+                if (name.length > maxLen) {
+                    name = name.substring(0, maxLen - 1) + '…';
+                }
 
-                ctx.fillText(label, radius - radius * 0.08, 0);
+                ctx.fillText(name, r - (r * 0.08), 0);
                 ctx.restore();
             }
         }
 
-        // -------------------- 7. ANIMASI PUTAR RODA & ACAK TANGGAL --------------------
+        // -------------------- 8. LOGIKA PUTARAN & PENGACAKAN TANGGAL --------------------
         function selectCallerTeacher(val) {
             calledTeacher = val;
-            drawWheel();
-        }
-
-        function startDateRollerAnimation(availableDates) {
-            const textEl = document.getElementById('randomDateRollerText');
-            const subEl = document.getElementById('randomDateSubText');
-            let idx = 0;
-            clearInterval(dateRollerInterval);
-            dateRollerInterval = setInterval(() => {
-                const d = availableDates[idx % availableDates.length];
-                textEl.textContent = `${d.day}, ${d.label}`;
-                subEl.textContent = 'Mengacak tanggal piket...';
-                idx++;
-            }, 130);
-        }
-
-        function stopDateRollerAnimation(chosenDate) {
-            clearInterval(dateRollerInterval);
-            const textEl = document.getElementById('randomDateRollerText');
-            const subEl = document.getElementById('randomDateSubText');
-            if (chosenDate) {
-                textEl.textContent = `${chosenDate.day}, ${chosenDate.label}`;
-                subEl.textContent = 'Waktu piket: 07.30 s.d. 14.00 WIB';
-            }
         }
 
         function triggerSpin() {
             if (isSpinning) return;
 
             const candidates = getRemainingTeachers();
-            const availableDates = getAvailableDatesForSpin();
+            const openDates = getAvailableDatesForPool();
 
-            if (candidates.length === 0 || availableDates.length === 0) {
-                showToast('Semua kuota jadwal piket pada sesi ini sudah terisi penuh!');
+            if (candidates.length === 0 || openDates.length === 0) {
+                showToast('Semua guru pada sesi ini sudah terjadwal!');
                 return;
             }
 
             isSpinning = true;
             setSpinButtonsDisabled(true);
             ensureAudio();
-            startDateRollerAnimation(availableDates);
 
-            const duration = 6200;
-            const startAngle = wheelAngle;
             const count = candidates.length;
             const arc = (2 * Math.PI) / count;
 
-            let targetIndex = Math.floor(Math.random() * count);
+            // Pastikan AHMAD REZA R, S.Psi baru terpilih paling akhir
+            const protectedName = getProtectedLastTeacherName();
+            const eligibleIndices = candidates
+                .map((name, idx) => ({ name, idx }))
+                .filter(item => item.name !== protectedName)
+                .map(item => item.idx);
+
+            let targetIndex = eligibleIndices.length > 0
+                ? eligibleIndices[Math.floor(Math.random() * eligibleIndices.length)]
+                : Math.floor(Math.random() * count);
+
             if (calledTeacher && candidates.includes(calledTeacher)) {
                 targetIndex = candidates.indexOf(calledTeacher);
             }
 
-            const sliceCenterOffset = (targetIndex + 0.18 + Math.random() * 0.64) * arc;
-            const desiredMod = ((2 * Math.PI) - sliceCenterOffset) % (2 * Math.PI);
-            const currentMod = ((startAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-            let deltaToTarget = desiredMod - currentMod;
-            if (deltaToTarget < 0) deltaToTarget += 2 * Math.PI;
+            const sliceCenterOffset = (targetIndex + 0.2 + Math.random() * 0.6) * arc;
+            const desiredMod = ((2 * Math.PI) - (sliceCenterOffset % (2 * Math.PI))) % (2 * Math.PI);
+            const currentMod = ((wheelAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+            let deltaAngle = desiredMod - currentMod;
+            if (deltaAngle < 0) deltaAngle += 2 * Math.PI;
 
-            const fullSpins = 3;
-            const totalRotation = fullSpins * 2 * Math.PI + deltaToTarget;
+            const extraTurns = (5 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
+            const totalRotation = extraTurns + deltaAngle;
+
+            const rollerEl = document.getElementById('randomDateRollerText');
+            const rollerSubEl = document.getElementById('randomDateSubText');
+            if (rollerSubEl) rollerSubEl.textContent = 'Mengacak tanggal piket tersedia...';
+
+            clearInterval(dateRollerInterval);
+            dateRollerInterval = setInterval(() => {
+                const randD = openDates[Math.floor(Math.random() * openDates.length)];
+                if (rollerEl) rollerEl.textContent = `${randD.day}, ${randD.label}`;
+            }, 75);
+
+            const duration = 3600;
+            const startAngle = wheelAngle;
             const startTime = performance.now();
 
             function step(now) {
                 const elapsed = now - startTime;
                 const t = Math.min(elapsed / duration, 1);
-                const ease = 1 - Math.pow(1 - t, 4);
-
+                const ease = 1 - Math.pow(1 - t, 3.3);
                 wheelAngle = startAngle + totalRotation * ease;
 
-                const norm = ((2 * Math.PI) - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI);
+                const norm = ((2 * Math.PI) - (((wheelAngle % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI))) % (2 * Math.PI);
                 const segIdx = Math.floor(norm / arc) % count;
                 if (segIdx !== lastSegIdx) {
                     lastSegIdx = segIdx;
-                    playTick();
+                    playTickSound();
                 }
 
                 drawWheel();
@@ -1291,28 +1336,32 @@
                 if (t < 1) {
                     requestAnimationFrame(step);
                 } else {
+                    clearInterval(dateRollerInterval);
                     isSpinning = false;
-                    const finalNorm = ((2 * Math.PI) - (wheelAngle % (2 * Math.PI))) % (2 * Math.PI);
-                    const winIdx = Math.floor(finalNorm / arc) % count;
-                    const winnerName = candidates[winIdx];
+                    setSpinButtonsDisabled(false);
 
-                    const chosenDate = availableDates[Math.floor(Math.random() * availableDates.length)];
-                    stopDateRollerAnimation(chosenDate);
+                    const winnerName = candidates[targetIndex];
+                    const chosenDate = openDates[Math.floor(Math.random() * openDates.length)];
 
-                    state.assignments[state.scheme][chosenDate.id].push(winnerName);
+                    if (rollerEl) rollerEl.textContent = `${chosenDate.day}, ${chosenDate.label}`;
+                    if (rollerSubEl) rollerSubEl.textContent = 'Waktu piket: 07.30 s.d. 14.00 WIB';
+
+                    const assign = getActiveAssignments();
+                    if (!assign[chosenDate.id]) assign[chosenDate.id] = [];
+                    assign[chosenDate.id].push(winnerName);
+
                     calledTeacher = '';
-                    saveState();
-                    playChime();
+                    saveState(true);
+                    playWinSound();
 
                     document.getElementById('lastResultBox').classList.remove('hidden');
                     document.getElementById('lastWinnerName').textContent = winnerName;
                     document.getElementById('lastWinnerDate').textContent = `${chosenDate.day}, ${chosenDate.label}`;
 
                     renderAll();
-                    setSpinButtonsDisabled(false);
 
                     if (typeof confetti === 'function') {
-                        confetti({ particleCount: 55, spread: 60, origin: { y: 0.6 } });
+                        confetti({ particleCount: 65, spread: 60, origin: { y: 0.65 } });
                     }
                 }
             }
@@ -1321,212 +1370,237 @@
         }
 
         function setSpinButtonsDisabled(disabled) {
-            document.getElementById('btnWheelCenter').disabled = disabled;
-            document.getElementById('btnSpinSingle').disabled = disabled;
-            document.getElementById('callerTeacherSelect').disabled = disabled;
+            const btnCenter = document.getElementById('btnWheelCenter');
+            const btnSingle = document.getElementById('btnSpinSingle');
+            if (btnCenter) btnCenter.disabled = disabled;
+            if (btnSingle) btnSingle.disabled = disabled;
         }
 
-        // -------------------- 8. RENDER UI & KARTU JADWAL --------------------
+        // -------------------- 9. NAVIGASI OPSI & FILTER --------------------
+        function switchScheme(schemeName) {
+            if (isSpinning) return;
+            state.scheme = schemeName;
+            calledTeacher = '';
+            saveState(true);
+            renderAll();
+        }
+
+        function switchOption2Pool(poolMonth) {
+            if (isSpinning) return;
+            state.option2Pool = poolMonth;
+            calledTeacher = '';
+            saveState(true);
+            renderAll();
+        }
+
+        function setMonthFilter(filterVal) {
+            state.monthFilter = filterVal;
+            renderScheduleGrid();
+            updateFilterButtonsUI();
+        }
+
+        function updateFilterButtonsUI() {
+            const map = {
+                all: 'filterBtnAll',
+                dec: 'filterBtnDec',
+                jan: 'filterBtnJan'
+            };
+            Object.entries(map).forEach(([key, id]) => {
+                const btn = document.getElementById(id);
+                if (!btn) return;
+                if (state.monthFilter === key) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-700 text-white shadow-sm transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 hover:bg-sky-100 transition cursor-pointer';
+                }
+            });
+        }
+
+        // -------------------- 10. RENDER UI JADWAL & KONTROL --------------------
         function renderAll() {
             document.getElementById('headerTotalTeachers').textContent = state.teachers.length;
-            updateSoundButton();
+            updateSoundUI();
             renderSchemeButtons();
-            renderCallerDropdown();
-            renderScheduleCards();
+            renderCallerSelect();
+            renderScheduleGrid();
+            updateFilterButtonsUI();
             drawWheel();
             if (window.lucide) lucide.createIcons();
         }
 
         function renderSchemeButtons() {
+            const totalT = state.teachers.length;
             const btn1 = document.getElementById('btnSchemeOption1');
             const btn2 = document.getElementById('btnSchemeOption2');
-            const poolBar = document.getElementById('option2PoolBar');
 
             let count1 = 0;
-            PIKET_DATES.forEach(d => count1 += (state.assignments.option1[d.id] || []).length);
-            const target1 = state.teachers.length;
-            document.getElementById('badgeOption1Progress').textContent = `${count1} / ${target1}`;
+            PIKET_DATES.forEach(d => { count1 += (state.assignments.option1[d.id] || []).length; });
+            document.getElementById('badgeOption1Progress').textContent = `${count1} / ${totalT}`;
 
             let count2Dec = 0;
             let count2Jan = 0;
-            PIKET_DATES.filter(d => d.month === 'dec').forEach(d => count2Dec += (state.assignments.option2[d.id] || []).length);
-            PIKET_DATES.filter(d => d.month === 'jan').forEach(d => count2Jan += (state.assignments.option2[d.id] || []).length);
-            document.getElementById('badgeOption2Progress').textContent = `${count2Dec + count2Jan} / ${target1 * 2}`;
+            PIKET_DATES.forEach(d => {
+                const len = (state.assignments.option2[d.id] || []).length;
+                if (d.month === 'dec') count2Dec += len;
+                else count2Jan += len;
+            });
+            document.getElementById('badgeOption2Progress').textContent = `${count2Dec + count2Jan} / ${totalT * 2}`;
 
             if (state.scheme === 'option1') {
-                btn1.className = 'p-3 rounded-xl border border-amber-300 bg-white text-sky-950 text-left transition flex items-center justify-between gap-3 shadow-sm cursor-pointer';
+                btn1.className = 'p-3 rounded-xl border border-amber-300 bg-white text-sky-950 shadow-sm text-left transition flex items-center justify-between gap-3 cursor-pointer';
                 btn2.className = 'p-3 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white text-left transition flex items-center justify-between gap-3 cursor-pointer';
-                poolBar.classList.add('hidden');
+                document.getElementById('option2PoolBar').classList.add('hidden');
                 document.getElementById('btnQuickSwitchJan').classList.add('hidden');
+                document.getElementById('printSchemeSubtitle').textContent = `Opsi 1: Total 11 Hari untuk ${totalT} Guru`;
             } else {
-                btn2.className = 'p-3 rounded-xl border border-amber-300 bg-white text-sky-950 text-left transition flex items-center justify-between gap-3 shadow-sm cursor-pointer';
+                btn2.className = 'p-3 rounded-xl border border-amber-300 bg-white text-sky-950 shadow-sm text-left transition flex items-center justify-between gap-3 cursor-pointer';
                 btn1.className = 'p-3 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white text-left transition flex items-center justify-between gap-3 cursor-pointer';
+
+                const poolBar = document.getElementById('option2PoolBar');
                 poolBar.classList.remove('hidden');
+
+                const remDec = Math.max(0, totalT - count2Dec);
+                const remJan = Math.max(0, totalT - count2Jan);
+                document.getElementById('poolDecCountBadge').textContent = `${remDec} sisa`;
+                document.getElementById('poolJanCountBadge').textContent = `${remJan} sisa`;
 
                 const btnDec = document.getElementById('btnPoolDec');
                 const btnJan = document.getElementById('btnPoolJan');
-                const remDec = Math.max(0, target1 - count2Dec);
-                const remJan = Math.max(0, target1 - count2Jan);
-                document.getElementById('poolDecCountBadge').textContent = remDec;
-                document.getElementById('poolJanCountBadge').textContent = remJan;
-
                 if (state.option2Pool === 'dec') {
-                    btnDec.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-sky-700 text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer';
-                    btnJan.className = 'py-2 px-3 rounded-lg text-xs font-bold text-sky-800 hover:bg-white/60 transition flex items-center justify-center gap-1.5 cursor-pointer';
+                    btnDec.className = 'py-2 px-3 rounded-lg text-xs font-extrabold bg-sky-700 text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer';
+                    btnJan.className = 'py-2 px-3 rounded-lg text-xs font-bold text-sky-900 hover:bg-white/60 transition flex items-center justify-center gap-1.5 cursor-pointer';
                 } else {
-                    btnJan.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-sky-700 text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer';
-                    btnDec.className = 'py-2 px-3 rounded-lg text-xs font-bold text-sky-800 hover:bg-white/60 transition flex items-center justify-center gap-1.5 cursor-pointer';
+                    btnJan.className = 'py-2 px-3 rounded-lg text-xs font-extrabold bg-sky-700 text-white shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer';
+                    btnDec.className = 'py-2 px-3 rounded-lg text-xs font-bold text-sky-900 hover:bg-white/60 transition flex items-center justify-center gap-1.5 cursor-pointer';
                 }
 
-                const quickSwitchBtn = document.getElementById('btnQuickSwitchJan');
+                const quickJanBtn = document.getElementById('btnQuickSwitchJan');
                 if (state.option2Pool === 'dec' && remDec === 0 && remJan > 0) {
-                    quickSwitchBtn.classList.remove('hidden');
+                    quickJanBtn.classList.remove('hidden');
                 } else {
-                    quickSwitchBtn.classList.add('hidden');
+                    quickJanBtn.classList.add('hidden');
                 }
-            }
 
-            const filterMap = { all: 'filterBtnAll', dec: 'filterBtnDec', jan: 'filterBtnJan' };
-            Object.entries(filterMap).forEach(([key, id]) => {
-                const el = document.getElementById(id);
-                if (state.monthFilter === key) {
-                    el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-700 text-white shadow-sm transition cursor-pointer';
-                } else {
-                    el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 hover:bg-sky-100 transition cursor-pointer';
-                }
-            });
+                document.getElementById('printSchemeSubtitle').textContent = `Opsi 2: Terpisah Per Bulan (Desember ${totalT} Guru & Januari ${totalT} Guru)`;
+            }
         }
 
-        function renderCallerDropdown() {
+        function renderCallerSelect() {
             const select = document.getElementById('callerTeacherSelect');
-            const remaining = getRemainingTeachers();
-            document.getElementById('wheelRemainingCount').textContent = remaining.length;
-
-            if (calledTeacher && !remaining.includes(calledTeacher)) {
-                calledTeacher = '';
-            }
+            const candidates = getRemainingTeachers();
+            const totalUnassigned = getAllUnassignedTeachers().length;
+            document.getElementById('wheelRemainingCount').textContent = totalUnassigned;
 
             select.innerHTML = '<option value="">-- Acak Nama dari Roda Putar --</option>';
-            remaining.forEach(name => {
+            candidates.forEach(name => {
                 const opt = document.createElement('option');
                 opt.value = name;
                 opt.textContent = name;
                 if (name === calledTeacher) opt.selected = true;
                 select.appendChild(opt);
             });
+
+            const allDone = candidates.length === 0 || getAvailableDatesForPool().length === 0;
+            setSpinButtonsDisabled(allDone || isSpinning);
         }
 
-        function renderScheduleCards() {
+        function renderScheduleGrid() {
             const grid = document.getElementById('scheduleGrid');
-            const assign = getActiveAssignments();
+            grid.innerHTML = '';
+
             const quotas = getActiveQuotas();
+            const assign = getActiveAssignments();
 
             const filteredDates = PIKET_DATES.filter(d => {
                 if (state.monthFilter === 'all') return true;
                 return d.month === state.monthFilter;
             });
 
-            grid.innerHTML = '';
             filteredDates.forEach(d => {
+                const q = quotas[d.id] || 0;
                 const list = assign[d.id] || [];
-                const quota = quotas[d.id] || 0;
-                const isFull = list.length >= quota && quota > 0;
+                const isFull = list.length >= q && q > 0;
 
-                let slotsHtml = '';
-                for (let i = 0; i < quota; i++) {
+                const card = document.createElement('div');
+                card.className = `day-card bg-white/95 rounded-2xl border p-4 shadow-sm ${isFull ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-sky-200/90'}`;
+
+                let rowsHtml = '';
+                const slotTotal = Math.max(q, list.length);
+                for (let i = 0; i < slotTotal; i++) {
                     const person = list[i];
                     if (person) {
-                        slotsHtml += `
-                            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-50 border border-sky-200/90 text-xs">
+                        rowsHtml += `
+                            <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl bg-sky-50 border border-sky-100 text-xs">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <span class="w-5 h-5 rounded-full bg-sky-700 text-white font-bold text-[10px] flex items-center justify-center shrink-0">${i + 1}</span>
-                                    <span class="font-bold text-slate-800 truncate">${escapeHtml(person)}</span>
+                                    <span class="font-semibold text-slate-800 truncate">${escapeHtml(person)}</span>
                                 </div>
                                 <button onclick="removeAssignedTeacher('${d.id}', ${i})" title="Hapus dari tanggal ini"
-                                    class="text-slate-400 hover:text-rose-600 p-1 rounded transition no-print cursor-pointer shrink-0">
+                                    class="text-slate-400 hover:text-rose-600 p-0.5 rounded transition cursor-pointer no-print shrink-0">
                                     <i data-lucide="x" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
                         `;
                     } else {
-                        slotsHtml += `
-                            <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed border-sky-200 bg-slate-50/70 text-xs text-slate-400">
-                                <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 font-bold text-[10px] flex items-center justify-center shrink-0">${i + 1}</span>
+                        rowsHtml += `
+                            <div class="flex items-center gap-2 py-1.5 px-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 text-[11px]">
+                                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 font-bold text-[10px] flex items-center justify-center shrink-0">${i + 1}</span>
                                 <span class="italic">Slot kosong...</span>
                             </div>
                         `;
                     }
                 }
 
-                const card = document.createElement('div');
-                card.className = `day-card bg-white/95 rounded-2xl border ${isFull ? 'border-emerald-300' : 'border-sky-200/80'} p-4 shadow-sm flex flex-col gap-2.5`;
                 card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-sky-100">
+                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
                         <div>
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600">${d.day}</div>
-                            <div class="text-sm font-extrabold text-slate-900">${d.label}</div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider ${d.month === 'dec' ? 'text-sky-600' : 'text-indigo-600'}">${d.day}</span>
+                            <h3 class="font-extrabold text-sm text-slate-900">${d.label}</h3>
                         </div>
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${isFull ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-900'}">
-                            ${list.length} / ${quota}
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${isFull ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${list.length} / ${q}
                         </span>
                     </div>
                     <div class="space-y-1.5">
-                        ${slotsHtml}
+                        ${rowsHtml}
                     </div>
                 `;
+
                 grid.appendChild(card);
             });
-        }
 
-        // -------------------- 9. INTERAKSI & MANAJEMEN DATA --------------------
-        function switchScheme(scheme) {
-            if (isSpinning) return;
-            state.scheme = scheme;
-            calledTeacher = '';
-            saveState();
-            renderAll();
-        }
-
-        function switchOption2Pool(pool) {
-            if (isSpinning) return;
-            state.option2Pool = pool;
-            if (pool === 'dec' || pool === 'jan') {
-                state.monthFilter = pool;
-            }
-            calledTeacher = '';
-            saveState();
-            renderAll();
-        }
-
-        function setMonthFilter(filter) {
-            state.monthFilter = filter;
-            renderAll();
+            if (window.lucide) lucide.createIcons();
         }
 
         function removeAssignedTeacher(dateId, index) {
             if (isSpinning) return;
-            const list = state.assignments[state.scheme][dateId];
-            if (list && list[index]) {
-                const removed = list.splice(index, 1)[0];
-                saveState();
+            const assign = getActiveAssignments();
+            if (assign[dateId] && assign[dateId][index] !== undefined) {
+                const removed = assign[dateId].splice(index, 1)[0];
+                saveState(true);
                 renderAll();
-                showToast(`${removed} dikembalikan ke roda putar.`);
+                showToast(`${removed} dikembalikan ke roda putar`);
             }
         }
 
-        // Modal Kelola Daftar Nama Guru
+        // -------------------- 11. KELOLA DAFTAR GURU & KUOTA --------------------
         function openNamesModal() {
-            document.getElementById('bulkNamesTextarea').value = state.teachers.join('\n');
+            const ta = document.getElementById('bulkNamesTextarea');
+            ta.value = state.teachers.join('\n');
             updateTextareaCount();
             openModal('namesModal');
         }
 
         function updateTextareaCount() {
-            const lines = document.getElementById('bulkNamesTextarea').value
-                .split(/\r?\n/)
-                .map(s => s.trim())
-                .filter(Boolean);
+            const lines = parseTeacherLines(document.getElementById('bulkNamesTextarea').value);
             document.getElementById('textareaTeacherCount').textContent = lines.length;
+        }
+
+        function parseTeacherLines(raw) {
+            return raw
+                .split(/\r?\n/)
+                .map(s => s.replace(/^\s*\d+[\.\)\-\s]+/, '').trim())
+                .filter(Boolean);
         }
 
         function restoreDefaultTeachers() {
@@ -1535,36 +1609,29 @@
         }
 
         function saveBulkNames() {
-            const lines = document.getElementById('bulkNamesTextarea').value
-                .split(/\r?\n/)
-                .map(s => s.trim())
-                .filter(Boolean);
-
-            if (lines.length === 0) {
-                showToast('Daftar guru tidak boleh kosong.');
+            const list = parseTeacherLines(document.getElementById('bulkNamesTextarea').value);
+            if (list.length === 0) {
+                showToast('Daftar nama guru tidak boleh kosong');
                 return;
             }
-
-            state.teachers = lines;
-            state.quotas = buildDefaultQuotas(state.teachers.length);
+            state.teachers = list;
+            state.quotas = buildDefaultQuotas(list.length);
             state.assignments = createEmptyAssignments();
-            applyMandatoryFirstAssignment();
             calledTeacher = '';
-            saveState();
+            saveState(true);
             renderAll();
             closeModal('namesModal');
-            showToast(`Berhasil menyimpan ${lines.length} nama guru.`);
+            showToast(`Daftar ${list.length} guru disimpan & jadwal disesuaikan`);
         }
 
-        // Modal Kuota
         function openQuotaModal() {
             const container = document.getElementById('quotaInputsContainer');
             const quotas = getActiveQuotas();
             container.innerHTML = '';
 
             const subtitle = state.scheme === 'option1'
-                ? `Opsi 1: Total seluruh tanggal harus sama dengan ${state.teachers.length} guru.`
-                : `Opsi 2: Total Desember harus ${state.teachers.length} & Januari harus ${state.teachers.length}.`;
+                ? `Opsi 1 • Total target harus sama dengan ${state.teachers.length} guru`
+                : `Opsi 2 • Target Desember = ${state.teachers.length} guru, Januari = ${state.teachers.length} guru`;
             document.getElementById('quotaModalSubtitle').textContent = subtitle;
 
             PIKET_DATES.forEach(d => {
@@ -1572,12 +1639,12 @@
                 container.innerHTML += `
                     <div class="flex items-center justify-between p-2.5 rounded-xl bg-sky-50/70 border border-sky-100">
                         <div>
-                            <div class="text-xs font-bold text-slate-800">${d.day}, ${d.label}</div>
+                            <div class="text-xs font-bold text-slate-900">${d.day}, ${d.label}</div>
                             <div class="text-[10px] text-slate-500 uppercase">${d.month === 'dec' ? 'Desember 2026' : 'Januari 2027'}</div>
                         </div>
                         <input type="number" min="0" max="30" data-date-id="${d.id}" data-month="${d.month}" value="${val}"
                             oninput="validateQuotaInputs()"
-                            class="quota-input w-20 px-2.5 py-1.5 rounded-lg border border-sky-300 text-center text-xs font-extrabold text-sky-900 bg-white">
+                            class="quota-input w-20 px-2.5 py-1.5 rounded-lg border border-sky-300 text-center text-xs font-extrabold text-sky-950 bg-white">
                     </div>
                 `;
             });
@@ -1592,70 +1659,66 @@
             const target = state.teachers.length;
 
             if (state.scheme === 'option1') {
-                const sum = inputs.reduce((acc, el) => acc + (parseInt(el.value) || 0), 0);
-                summary.textContent = `Total: ${sum} / ${target}`;
-                summary.className = sum === target ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-rose-600';
+                const sum = inputs.reduce((acc, el) => acc + (parseInt(el.value, 10) || 0), 0);
+                const ok = sum === target;
+                summary.textContent = `Total: ${sum} / ${target} guru`;
+                summary.className = `text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-600'}`;
             } else {
-                const sumDec = inputs.filter(el => el.dataset.month === 'dec').reduce((acc, el) => acc + (parseInt(el.value) || 0), 0);
-                const sumJan = inputs.filter(el => el.dataset.month === 'jan').reduce((acc, el) => acc + (parseInt(el.value) || 0), 0);
+                const sumDec = inputs.filter(el => el.dataset.month === 'dec').reduce((acc, el) => acc + (parseInt(el.value, 10) || 0), 0);
+                const sumJan = inputs.filter(el => el.dataset.month === 'jan').reduce((acc, el) => acc + (parseInt(el.value, 10) || 0), 0);
+                const ok = sumDec === target && sumJan === target;
                 summary.textContent = `Des: ${sumDec}/${target} • Jan: ${sumJan}/${target}`;
-                summary.className = (sumDec === target && sumJan === target) ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-rose-600';
+                summary.className = `text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-600'}`;
             }
         }
 
         function saveQuotas() {
             const inputs = Array.from(document.querySelectorAll('.quota-input'));
-            const newQuotas = {};
-            inputs.forEach(el => {
-                newQuotas[el.dataset.dateId] = Math.max(0, parseInt(el.value) || 0);
-            });
+            const quotas = getActiveQuotas();
+            const assign = getActiveAssignments();
 
-            state.quotas[state.scheme] = newQuotas;
-            PIKET_DATES.forEach(d => {
-                const maxQ = newQuotas[d.id];
-                const arr = state.assignments[state.scheme][d.id] || [];
-                if (arr.length > maxQ) {
-                    state.assignments[state.scheme][d.id] = arr.slice(0, maxQ);
+            inputs.forEach(el => {
+                const id = el.dataset.dateId;
+                const q = Math.max(0, parseInt(el.value, 10) || 0);
+                quotas[id] = q;
+                if (assign[id] && assign[id].length > q) {
+                    assign[id] = assign[id].slice(0, q);
                 }
             });
 
-            saveState();
+            saveState(true);
             renderAll();
             closeModal('quotaModal');
-            showToast('Pengaturan kuota harian diperbarui.');
+            showToast('Kuota harian berhasil diperbarui');
         }
 
-        // Reset Jadwal
+        // -------------------- 12. RESET, CSV & CETAK --------------------
         function confirmResetSchedule() {
             document.getElementById('confirmModalTitle').textContent = 'Reset Jadwal Piket?';
-            document.getElementById('confirmModalMessage').textContent = 'Semua hasil pengundian jadwal piket pada skema aktif akan dikosongkan dan dikembalikan ke roda putar.';
-            document.getElementById('confirmModalYesBtn').onclick = () => {
-                PIKET_DATES.forEach(d => {
-                    state.assignments[state.scheme][d.id] = [];
-                });
-                applyMandatoryFirstAssignment();
+            document.getElementById('confirmModalMessage').textContent = 'Seluruh hasil undian pada semua tanggal akan dikosongkan kembali. Daftar nama guru tetap tersimpan.';
+            const yesBtn = document.getElementById('confirmModalYesBtn');
+            yesBtn.onclick = () => {
+                state.assignments = createEmptyAssignments();
                 calledTeacher = '';
-                saveState();
+                document.getElementById('lastResultBox').classList.add('hidden');
+                saveState(true);
                 renderAll();
                 closeModal('confirmModal');
-                showToast('Jadwal piket berhasil direset.');
+                showToast('Jadwal piket berhasil direset');
             };
             openModal('confirmModal');
         }
 
-        // Ekspor CSV & Cetak
         function exportCSV() {
             const assign = getActiveAssignments();
             let csv = '\uFEFF';
             csv += 'JADWAL PIKET LIBUR SEMESTER GANJIL - SMP NEGERI 1 PABEDILAN\n';
-            csv += 'Alamat: Jl. Mayjend Sutoyo No.159 Pabedilankulon Pabedilan 45193\n';
             csv += 'Waktu piket: 07.30 s.d. 14.00 WIB\n\n';
             csv += 'No,Hari,Tanggal,Daftar Guru Piket\n';
 
             PIKET_DATES.forEach((d, idx) => {
-                const list = assign[d.id] || [];
-                const joined = list.length > 0 ? list.join(' | ') : '-';
-                csv += `${idx + 1},"${d.day}","${d.label}","${joined.replace(/"/g, '""')}"\n`;
+                const names = (assign[d.id] || []).join(' | ') || '-';
+                csv += `${idx + 1},"${d.day}","${d.label}","${names.replace(/"/g, '""')}"\n`;
             });
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1667,26 +1730,24 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('File CSV jadwal piket berhasil diunduh.');
+            showToast('File CSV jadwal piket berhasil diunduh');
         }
 
         function printSchedule() {
-            const sub = document.getElementById('printSchemeSubtitle');
-            sub.textContent = state.scheme === 'option1'
-                ? 'Skema: Total 11 Hari untuk 53 Guru (26 Desember 2026 – 8 Januari 2027)'
-                : 'Skema: Terpisah Per Bulan (Desember 2026 & Januari 2027)';
             window.print();
         }
 
-        // Modal & Toast Helpers
+        // -------------------- 13. UTILITAS MODAL & TOAST --------------------
         function openModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.remove('hidden');
             el.classList.add('flex');
         }
 
         function closeModal(id) {
             const el = document.getElementById(id);
+            if (!el) return;
             el.classList.add('hidden');
             el.classList.remove('flex');
         }
@@ -1694,7 +1755,9 @@
         let toastTimer = null;
         function showToast(msg) {
             const box = document.getElementById('toastBox');
-            document.getElementById('toastText').textContent = msg;
+            const text = document.getElementById('toastText');
+            if (!box || !text) return;
+            text.textContent = msg;
             box.classList.remove('translate-y-20', 'opacity-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
@@ -1711,11 +1774,12 @@
                 .replace(/'/g, '&#039;');
         }
 
+        // -------------------- 14. STARTUP --------------------
         window.addEventListener('DOMContentLoaded', () => {
             loadState();
-            loadSupabaseConfig();
-            setupCanvasObserver();
+            setupWheelCanvas();
             renderAll();
+            loadSupabaseConfig();
         });
     </script>
 </body>
