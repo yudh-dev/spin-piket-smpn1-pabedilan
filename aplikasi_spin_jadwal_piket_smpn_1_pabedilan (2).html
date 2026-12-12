@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPIN PIKET - SMP Negeri 1 Pabedilan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Supabase JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0f2fe 100%);
+            color: #0f172a;
+        }
+
+        .wheel-container-shadow {
+            box-shadow: 0 20px 35px -10px rgba(3, 105, 161, 0.25), 0 8px 16px -6px rgba(14, 165, 233, 0.15);
+        }
+
+        .day-card {
+            transition: all 0.22s ease;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7dd3fc;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #mainGrid {
+                display: block !important;
+            }
+            #scheduleGrid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+            }
+            .day-card {
+                break-inside: avoid;
+                border: 1px solid #334155 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER SEKOLAH ==================== -->
+    <header class="bg-gradient-to-r from-sky-900 via-sky-700 to-sky-600 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Logo & Identitas Sekolah -->
+                <div class="flex items-center gap-3.5 sm:gap-4">
+                    <div class="w-16 h-18 sm:w-18 sm:h-20 rounded-2xl bg-white p-1 shadow-md flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 220 245" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M110 8 C142 30 175 40 202 44 L194 142 C188 186 152 216 110 234 C68 216 32 186 26 142 L18 44 C45 40 78 30 110 8 Z" fill="#ffffff" stroke="#bae6fd" stroke-width="4"/>
+                            <path d="M110 14 C140 35 172 44 196 48 L188 140 C182 182 149 210 110 227 C71 210 38 182 32 140 L24 48 C48 44 80 35 110 14 Z" fill="#0f172a"/>
+                            <path d="M110 22 C138 41 168 50 189 54 L182 139 C176 177 146 203 110 219 C74 203 44 177 38 139 L31 54 C52 50 82 41 110 22 Z" fill="#ffffff"/>
+                            <path d="M110 27 C136 45 164 53 184 57 L177 137 C172 173 143 198 110 213 C77 198 48 173 43 137 L36 57 C56 53 84 45 110 27 Z" fill="#46a8f5" stroke="#0f172a" stroke-width="2.5"/>
+
+                            <defs>
+                                <path id="schoolArc" d="M 46,108 A 66,66 0 0,1 174,108"/>
+                            </defs>
+                            <text fill="#0f172a" font-size="13.5" font-weight="900" font-family="Inter, Arial, sans-serif" letter-spacing="0.4">
+                                <textPath href="#schoolArc" startOffset="50%" text-anchor="middle">SMP NEGERI 1 PABEDILAN</textPath>
+                            </text>
+
+                            <circle cx="110" cy="122" r="53" fill="#b9e6fe" stroke="#0f172a" stroke-width="2.2"/>
+
+                            <path d="M77 154 Q61 132 72 92" fill="none" stroke="#a16207" stroke-width="2"/>
+                            <g fill="#facc15" stroke="#854d0e" stroke-width="1.1">
+                                <ellipse cx="67" cy="144" rx="4.2" ry="7.5" transform="rotate(-42 67 144)"/>
+                                <ellipse cx="63" cy="131" rx="4.2" ry="7.5" transform="rotate(-25 63 131)"/>
+                                <ellipse cx="62" cy="117" rx="4.2" ry="7.5" transform="rotate(-8 62 117)"/>
+                                <ellipse cx="65" cy="103" rx="4.2" ry="7.5" transform="rotate(14 65 103)"/>
+                                <ellipse cx="71" cy="91" rx="4.2" ry="7.5" transform="rotate(32 71 91)"/>
+                            </g>
+
+                            <path d="M143 154 Q159 132 148 92" fill="none" stroke="#14532d" stroke-width="2.2"/>
+                            <g stroke="#14532d" stroke-width="1.1">
+                                <circle cx="153" cy="144" r="5.5" fill="#16a34a"/>
+                                <circle cx="151" cy="143" r="3" fill="#ffffff"/>
+                                <circle cx="157" cy="131" r="5.5" fill="#16a34a"/>
+                                <circle cx="155" cy="130" r="3" fill="#ffffff"/>
+                                <circle cx="158" cy="117" r="5.5" fill="#16a34a"/>
+                                <circle cx="156" cy="116" r="3" fill="#ffffff"/>
+                                <circle cx="155" cy="103" r="5.5" fill="#16a34a"/>
+                                <circle cx="153" cy="102" r="3" fill="#ffffff"/>
+                                <circle cx="149" cy="91" r="5.5" fill="#16a34a"/>
+                                <circle cx="147" cy="90" r="3" fill="#ffffff"/>
+                            </g>
+
+                            <circle cx="88" cy="109" r="10" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+                            <circle cx="110" cy="109" r="10" fill="none" stroke="#0f172a" stroke-width="2.4"/>
+                            <circle cx="132" cy="109" r="10" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+                            <circle cx="99" cy="118" r="10" fill="none" stroke="#eab308" stroke-width="2.4"/>
+                            <circle cx="121" cy="118" r="10" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+
+                            <polygon points="103,101 117,101 114,132 106,132" fill="#0f172a"/>
+                            <rect x="102" y="99" width="16" height="3.5" rx="1" fill="#0f172a"/>
+                            <path d="M110 73 C119 83 121 92 110 98 C99 92 101 83 110 73 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.8"/>
+                            <path d="M110 80 C115 86 116 92 110 96 C104 92 105 86 110 80 Z" fill="#facc15"/>
+
+                            <path d="M80 135 Q95 130 110 137 Q125 130 140 135 L140 158 Q125 153 110 160 Q95 153 80 158 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                            <line x1="110" y1="137" x2="110" y2="160" stroke="#0f172a" stroke-width="2.2"/>
+
+                            <path d="M110 139 C117 139 120 145 119 151 C118 155 114 157 110 157 C106 157 102 155 101 151 C100 145 103 139 110 139 Z" fill="#db2777" stroke="#831843" stroke-width="1.2"/>
+                            <path d="M107 139 L104 128 M110 139 L110 126 M113 139 L116 128" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
+
+                            <polygon points="56,178 72,175 72,191 52,193 60,185" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <polygon points="164,178 148,175 148,191 168,193 160,185" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M68 173 Q110 180 152 173 L149 189 Q110 196 71 189 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                            <text x="110" y="186" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="900" font-family="Inter, Arial, sans-serif" letter-spacing="0.4">KAB. CIREBON</text>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-sky-950 font-extrabold text-xs tracking-wider uppercase shadow-sm">
+                                SPIN PIKET
+                            </span>
+                            <span class="text-xs text-sky-100 font-medium">
+                                Libur Semester Ganjil • <span id="headerTotalTeachers">53</span> Guru • Waktu piket: 07.30 s.d. 14.00 WIB
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-1">
+                            SMP Negeri 1 Pabedilan
+                        </h1>
+                        <p class="text-xs sm:text-sm text-sky-100/95 font-medium mt-0.5">
+                            Jl. Mayjend Sutoyo No.159 Pabedilankulon Pabedilan 45193
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openSupabaseModal()" id="btnCloudStatus"
+                        class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                        <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+                        <span id="labelCloudStatus">Cloud: Lokal</span>
+                    </button>
+
+                    <button onclick="toggleSound()" id="btnSoundToggle"
+                        class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                        <i id="iconSound" data-lucide="volume-2" class="w-4 h-4 text-sky-200"></i>
+                        <span id="labelSound">Suara: ON</span>
+                    </button>
+
+                    <button onclick="openNamesModal()"
+                        class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="users" class="w-4 h-4 text-amber-300"></i>
+                        <span>Daftar Guru</span>
+                    </button>
+
+                    <button onclick="openQuotaModal()"
+                        class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-200"></i>
+                        <span>Kuota</span>
+                    </button>
+
+                    <button onclick="exportCSV()"
+                        class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        <span>CSV</span>
+                    </button>
+
+                    <button onclick="printSchedule()"
+                        class="px-3 py-2 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Cetak</span>
+                    </button>
+
+                    <button onclick="confirmResetSchedule()"
+                        class="px-3 py-2 rounded-xl bg-rose-500/85 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pilihan 2 Opsi Skema Pembagian Piket -->
+            <div class="mt-4 pt-3.5 border-t border-white/20 grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                <button id="btnSchemeOption1" onclick="switchScheme('option1')"
+                    class="p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-wide">Opsi 1: Total 11 Hari untuk 53 Guru</div>
+                        <div class="text-[11px] opacity-80 mt-0.5">26 Des 2026 – 9 Jan 2027 (Setiap guru piket 1 kali)</div>
+                    </div>
+                    <span id="badgeOption1Progress" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-100 text-sky-900 shrink-0">
+                        0 / 53
+                    </span>
+                </button>
+
+                <button id="btnSchemeOption2" onclick="switchScheme('option2')"
+                    class="p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-wide">Opsi 2: Terpisah Per Bulan</div>
+                        <div class="text-[11px] opacity-80 mt-0.5">Desember (53 Guru) &amp; Januari (53 Guru)</div>
+                    </div>
+                    <span id="badgeOption2Progress" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-100 text-sky-900 shrink-0">
+                        0 / 106
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KOP CETAK RESMI (PRINT ONLY) ==================== -->
+    <div class="hidden print-only text-center border-b-2 border-black pb-3 mb-4 pt-2">
+        <p class="text-xs font-bold uppercase">Pemerintah Kabupaten Cirebon • Dinas Pendidikan</p>
+        <h1 class="text-lg font-extrabold uppercase">SMP NEGERI 1 PABEDILAN</h1>
+        <p class="text-xs">Jl. Mayjend Sutoyo No.159 Pabedilankulon Pabedilan 45193</p>
+        <p class="text-xs font-bold mt-1">Waktu piket: 07.30 s.d. 14.00 WIB</p>
+        <p id="printSchemeSubtitle" class="text-xs font-semibold mt-0.5"></p>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+        <div id="mainGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- KOLOM KIRI: RODA PUTAR & KONTROL UNDIAN (5 KOLOM) -->
+            <div class="lg:col-span-5 bg-white/95 backdrop-blur-sm rounded-3xl border border-sky-200/80 shadow-md p-4 sm:p-6 flex flex-col gap-4 no-print">
+
+                <!-- Selector Pool Bulan (Khusus Opsi 2) -->
+                <div id="option2PoolBar" class="hidden bg-sky-100/80 p-1.5 rounded-xl border border-sky-200 grid grid-cols-2 gap-1.5">
+                    <button id="btnPoolDec" onclick="switchOption2Pool('dec')"
+                        class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>Desember 2026</span>
+                        <span id="poolDecCountBadge" class="px-1.5 py-0.5 rounded bg-white/80 text-sky-900 text-[10px]">53</span>
+                    </button>
+                    <button id="btnPoolJan" onclick="switchOption2Pool('jan')"
+                        class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>Januari 2027</span>
+                        <span id="poolJanCountBadge" class="px-1.5 py-0.5 rounded bg-white/80 text-sky-900 text-[10px]">53</span>
+                    </button>
+                </div>
+
+                <!-- Pemilih Nama Guru yang Dipanggil / Memutar -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
+                    <label for="callerTeacherSelect" class="block text-xs font-bold text-sky-900 mb-1.5 flex items-center justify-between">
+                        <span>Nama Guru yang Memutar / Dipanggil:</span>
+                        <span class="text-[11px] font-semibold text-sky-600">Sisa: <span id="wheelRemainingCount">53</span></span>
+                    </label>
+                    <select id="callerTeacherSelect" onchange="selectCallerTeacher(this.value)"
+                        class="w-full px-3 py-2.5 rounded-xl bg-white border border-sky-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+                        <option value="">-- Acak Nama dari Roda Putar --</option>
+                    </select>
+                </div>
+
+                <!-- Panel Acak Hari & Tanggal Piket -->
+                <div class="bg-gradient-to-r from-sky-800 to-sky-600 text-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sky-200 block">
+                            Hasil Acak Hari &amp; Tanggal Piket
+                        </span>
+                        <div id="randomDateRollerText" class="text-sm sm:text-base font-extrabold truncate mt-0.5">
+                            Siap Mengacak Tanggal
+                        </div>
+                        <div id="randomDateSubText" class="text-[11px] text-sky-100/85 truncate">
+                            Waktu piket: 07.30 s.d. 14.00 WIB
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-amber-300"></i>
+                    </div>
+                </div>
+
+                <!-- Kotak Pengumuman Hasil Putaran Terakhir -->
+                <div id="lastResultBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 text-center">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Hasil Putaran Terakhir</span>
+                    <div id="lastWinnerName" class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">-</div>
+                    <div id="lastWinnerDate" class="text-xs font-bold text-emerald-700 mt-0.5">-</div>
+                    <div class="text-[11px] font-medium text-emerald-800 mt-0.5">Waktu piket: 07.30 s.d. 14.00 WIB</div>
+                </div>
+
+                <!-- Canvas Roda Putar -->
+                <div class="relative w-full max-w-[360px] mx-auto aspect-square my-1 flex items-center justify-center select-none">
+                    <div class="absolute inset-0 rounded-full border-[8px] border-sky-900 wheel-container-shadow pointer-events-none z-10"></div>
+                    <canvas id="wheelCanvas" class="w-full h-full rounded-full block"></canvas>
+
+                    <!-- Tombol Tengah Roda -->
+                    <button id="btnWheelCenter" onclick="triggerSpin()"
+                        class="absolute z-20 w-18 h-18 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-95 text-sky-950 font-extrabold text-xs sm:text-sm tracking-wide border-4 border-white shadow-xl flex flex-col items-center justify-center transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span>PUTAR</span>
+                        <span class="text-[9px] font-bold opacity-85">SPIN</span>
+                    </button>
+
+                    <!-- Jarum Penunjuk (Kanan / Jam 3, Tepat di Sudut 0 Canvas) -->
+                    <div class="absolute right-0 translate-x-1/2 top-1/2 -translate-y-1/2 z-30 drop-shadow-md pointer-events-none">
+                        <svg width="42" height="34" viewBox="0 0 42 34" fill="none">
+                            <path d="M2 17L38 3L31 17L38 31L2 17Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Tombol Kontrol Putaran -->
+                <div class="pt-1">
+                    <button id="btnSpinSingle" onclick="triggerSpin()"
+                        class="w-full py-3.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-600 active:bg-sky-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                        <span>Putar Undian Piket</span>
+                    </button>
+                </div>
+
+                <!-- Tombol Pintas Pindah Januari (Opsi 2 saat Desember penuh) -->
+                <button id="btnQuickSwitchJan" onclick="switchOption2Pool('jan')"
+                    class="hidden w-full py-2.5 px-4 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs border border-sky-300 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Desember Penuh • Lanjut Undi Januari 2027</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- KOLOM KANAN: JADWAL PIKET 11 TANGGAL (7 KOLOM) -->
+            <div class="lg:col-span-7 flex flex-col gap-4">
+                <!-- Filter Bulan -->
+                <div class="bg-white/95 backdrop-blur-sm rounded-2xl border border-sky-200/80 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="setMonthFilter('all')" id="filterBtnAll"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            Semua (11 Hari)
+                        </button>
+                        <button onclick="setMonthFilter('dec')" id="filterBtnDec"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            Desember (5 Hari)
+                        </button>
+                        <button onclick="setMonthFilter('jan')" id="filterBtnJan"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+                            Januari (6 Hari)
+                        </button>
+                    </div>
+                    <div class="text-xs font-semibold text-sky-800">
+                        Waktu piket: 07.30 s.d. 14.00 WIB
+                    </div>
+                </div>
+
+                <!-- Grid Kartu Tanggal Piket -->
+                <div id="scheduleGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dirender via JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL PENGATURAN SUPABASE CLOUD ==================== -->
+    <div id="supabaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sky-100">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="database" class="w-5 h-5 text-emerald-600"></i>
+                    <h3 class="font-extrabold text-lg text-slate-900">Koneksi Database Supabase (Hemat Egress)</h3>
+                </div>
+                <button onclick="closeModal('supabaseModal')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="mt-4 space-y-3">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Menggunakan payload ringkas (&lt; 1,5 KB/sync), debounce simpan, serta opsi mematikan <em>Realtime Listener</em> untuk menekan kuota egress Supabase hingga &gt;90%.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Project URL:</label>
+                    <input type="text" id="inputSupabaseUrl" placeholder="https://xxxxxxxxxxxx.supabase.co"
+                        class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Anon Public Key:</label>
+                    <input type="password" id="inputSupabaseKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                        class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ID Dokumen Jadwal:</label>
+                        <input type="text" id="inputSupabaseRoom" value="smpn1_pabedilan_2026"
+                            class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mode Sinkronisasi:</label>
+                        <select id="inputSupabaseMode"
+                            class="w-full px-3 py-2 rounded-xl border border-sky-200 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="eco">Hemat Egress (Manual / On-Save)</option>
+                            <option value="realtime">Realtime Multi-Perangkat</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pt-1 flex items-center justify-between text-[11px] text-slate-500">
+                    <span id="egressStatsLabel">Ukuran paket ringkas: ~1.1 KB</span>
+                    <button type="button" onclick="manualPullFromSupabase()" class="text-sky-700 hover:underline font-bold cursor-pointer">
+                        Tarik Data Terbaru Sekarang
+                    </button>
+                </div>
+            </div>
+            <div class="mt-5 flex items-center justify-between gap-2">
+                <button onclick="disconnectSupabase()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                    Putuskan Cloud
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('supabaseModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                        Batal
+                    </button>
+                    <button onclick="saveSupabaseConfig()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm cursor-pointer">
+                        Hubungkan &amp; Sinkronkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KELOLA DAFTAR NAMA GURU ==================== -->
+    <div id="namesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-sky-100">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-extrabold text-lg text-slate-900">Kelola Daftar Nama Guru</h3>
+                <button onclick="closeModal('namesModal')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="mt-4">
+                <p class="text-xs text-slate-600 mb-2">
+                    Satu baris untuk satu nama guru. Mengubah daftar nama akan menyesuaikan kuota harian secara otomatis.
+                </p>
+                <textarea id="bulkNamesTextarea" rows="11" oninput="updateTextareaCount()"
+                    class="w-full p-3 rounded-2xl border border-sky-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                <div class="flex items-center justify-between mt-2 text-xs">
+                    <button onclick="restoreDefaultTeachers()" class="text-sky-700 hover:underline font-semibold cursor-pointer">
+                        Kembalikan 53 Guru Default
+                    </button>
+                    <span class="font-bold text-slate-700">Total terbaca: <span id="textareaTeacherCount" class="text-sky-700">53</span> guru</span>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button onclick="closeModal('namesModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="saveBulkNames()" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow-sm cursor-pointer">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENGATURAN KUOTA HARIAN ==================== -->
+    <div id="quotaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-sky-100 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Pengaturan Kuota Per Tanggal</h3>
+                    <p id="quotaModalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <button onclick="closeModal('quotaModal')" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="quotaInputsContainer" class="mt-4 space-y-2 overflow-y-auto pr-1 flex-1">
+                <!-- Diisi via JS -->
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div id="quotaValidationSummary" class="text-xs font-bold"></div>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('quotaModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                        Batal
+                    </button>
+                    <button onclick="saveQuotas()" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow-sm cursor-pointer">
+                        Terapkan Kuota
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-sky-100">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 id="confirmModalTitle" class="font-extrabold text-base text-slate-900">Konfirmasi</h3>
+            <p id="confirmModalMessage" class="text-xs text-slate-600 mt-1.5 leading-relaxed"></p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                    Batal
+                </button>
+                <button id="confirmModalYesBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm cursor-pointer">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-sky-950 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold border border-sky-700">
+            <i data-lucide="info" class="w-4 h-4 text-sky-300 shrink-0"></i>
+            <span id="toastText">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // -------------------- 0. KONFIGURASI SUPABASE (OPTIMASI MINIM EGRESS) --------------------
+        const DEFAULT_SUPABASE_URL = '';
+        const DEFAULT_SUPABASE_KEY = '';
+        const SUPABASE_CONFIG_KEY = 'smpn1_pabedilan_supabase_cfg_v2';
+
+        let supabaseClient = null;
+        let supabaseChannel = null;
+        let syncDebounceTimer = null;
+        let lastSyncedHash = '';
+        let lastCloudUpdatedAt = null;
+        let supabaseConfig = {
+            url: DEFAULT_SUPABASE_URL,
+            key: DEFAULT_SUPABASE_KEY,
+            roomId: 'smpn1_pabedilan_2026',
+            syncMode: 'eco'
+        };
+
+        // -------------------- 1. KONSTANTA & DATA 53 GURU --------------------
+        const STORAGE_KEY = 'smpn1_pabedilan_spin_piket_53_v5';
+        const SPECIAL_TEACHER_NAME = 'AHMAD REZA R, S.Psi';
+        const SPECIAL_DAY_ID = '2026-12-26';
+
+        const DEFAULT_TEACHERS = [
+            "TETY SUMIASIH, S.Pd",
+            "Hj. SRI ETICA PUSPITA, S.Pd",
+            "IIN HERLINA, S.Pd",
+            "OON JUMARSIH W, S.Pd",
+            "IDA FARIDA, S.Pd",
+            "Hj. AMINAH, S.Pd",
+            "ANTO HERISISWANTO, S.Pd",
+            "CARYA YAYA S, S.Pd",
+            "JUHRI, S.Pd",
+            "WAWAN SUHERMAWAN,S.Pd",
+            "ADE INDAYATI, S.Pd",
+            "YUYUN YUHANA, S.Pd",
+            "IMAS FAUZIAH, S.Pd.I",
+            "M. KHOERUL ANWAR, S.Pd, M.Pd",
+            "INTAN CHOERUN NISA, S.Pd",
+            "SITI MASITOH, S.Pd",
+            "TATI, S.Pd",
+            "YUDHO SWORO A.N, M.Pd",
+            "YANA PERIYANA, S.Pd",
+            "MULYANA,S.Pd",
+            "FIKA SELVIANA, S.Pd",
+            "INDAH DEWI WULANDARI, S.Pd",
+            "DENY HERDIYANA, S.Pd",
+            "DEYNE VANI KUSTIANTY, S.Pd",
+            "SUTRIMA RAMDANI, S.Pd",
+            "IMAS MASPUPATUN, S.Pd",
+            "DEWI WIDIA, S.Pd",
+            "SITI NUR QOMARIYAH, S.Pd",
+            "RIZKA YUNI PURWATI, S.Pd",
+            "SITI MAESAROH, S.Pd",
+            "ALFAH SANATUN, S.Pd.I",
+            "MUHAMAD ABDULLAH, S.Pd.I",
+            "LIA HERLIAWATI, S.Pd",
+            "MAYA SRIYANTI, S.Pd",
+            "ANIS LIYANTI, S.Pd",
+            "WINARNI, S.Pd",
+            "H. SUWITNO, S.Pd.I",
+            "ATIK SUPRIHATIN, SE",
+            "YAYAN HERYANI, S.IP",
+            "SCELA SABRINA, S.Pd",
+            "INDRA GUNAWAN, S.Pd",
+            "DEVI ANGGRAENI, S.Pd",
+            "FARHAH FRIHASTI A, S.Psi",
+            "NIDA NUR FATIMATUL Z, S.Pd",
+            "NUR ASIAH, S.Pd",
+            "AHMAD REZA R, S.Psi",
+            "AENI AMALIA, S.Pd.I",
+            "YANA ROSDIYANA, S.Pd",
+            "ANDRIAN, ST",
+            "SITI MUAYASARI, S.Pd",
+            "VIKY URAWATUL WUSQO, S.Psi",
+            "OKTIN NAULIYA M, S.Pd",
+            "WULANTI MARYAMAH, S.Pd"
+        ];
+
+        const BASE_DAYS = [
+            { id: '2026-12-26', month: 'dec', dayName: 'Sabtu',  dateStr: '26 Desember 2026' },
+            { id: '2026-12-28', month: 'dec', dayName: 'Senin',  dateStr: '28 Desember 2026' },
+            { id: '2026-12-29', month: 'dec', dayName: 'Selasa', dateStr: '29 Desember 2026' },
+            { id: '2026-12-30', month: 'dec', dayName: 'Rabu',   dateStr: '30 Desember 2026' },
+            { id: '2026-12-31', month: 'dec', dayName: 'Kamis',  dateStr: '31 Desember 2026' },
+            { id: '2027-01-02', month: 'jan', dayName: 'Sabtu',  dateStr: '2 Januari 2027' },
+            { id: '2027-01-04', month: 'jan', dayName: 'Senin',  dateStr: '4 Januari 2027' },
+            { id: '2027-01-06', month: 'jan', dayName: 'Rabu',   dateStr: '6 Januari 2027' },
+            { id: '2027-01-07', month: 'jan', dayName: 'Kamis',  dateStr: '7 Januari 2027' },
+            { id: '2027-01-08', month: 'jan', dayName: 'Jumat',  dateStr: '8 Januari 2027' },
+            { id: '2027-01-09', month: 'jan', dayName: 'Sabtu',  dateStr: '9 Januari 2027' }
+        ];
+
+        const WHEEL_PALETTE = [
+            '#0284c7', '#0369a1', '#0ea5e9', '#2563eb', '#1d4ed8',
+            '#0891b2', '#0d9488', '#3b82f6', '#0c4a6e', '#1e40af'
+        ];
+
+        // -------------------- 2. STATE APLIKASI --------------------
+        let appState = {
+            allParticipants: [],
+            activeScheme: 'option1',
+            option2ActivePool: 'dec',
+            monthFilter: 'all',
+            selectedCaller: '',
+            selectedDayId: '2026-12-26',
+            soundEnabled: true,
+            schedules: {
+                option1: [],
+                option2: []
+            }
+        };
+
+        let currentWheelAngle = 0;
+        let isSpinning = false;
+        let lastTickSlice = -1;
+        let audioCtx = null;
+
+        // -------------------- 3. INISIALISASI & PENYIMPANAN (LOCAL + SUPABASE MINIM EGRESS) --------------------
+        function buildInitialSchedules(teacherList) {
+            const total = teacherList.length;
+
+            const base1 = Math.floor(total / 11);
+            const rem1 = total % 11;
+            const option1 = BASE_DAYS.map((d, idx) => ({
+                ...d,
+                quota: idx < rem1 ? base1 + 1 : base1,
+                assigned: []
+            }));
+
+            const decDays = BASE_DAYS.filter(d => d.month === 'dec');
+            const janDays = BASE_DAYS.filter(d => d.month === 'jan');
+
+            const baseDec = Math.floor(total / decDays.length);
+            const remDec = total % decDays.length;
+            const decSchedule = decDays.map((d, idx) => ({
+                ...d,
+                quota: idx < remDec ? baseDec + 1 : baseDec,
+                assigned: []
+            }));
+
+            const baseJan = Math.floor(total / janDays.length);
+            const remJan = total % janDays.length;
+            const janSchedule = janDays.map((d, idx) => ({
+                ...d,
+                quota: idx < remJan ? baseJan + 1 : baseJan,
+                assigned: []
+            }));
+
+            return {
+                option1,
+                option2: [...decSchedule, ...janSchedule]
+            };
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.allParticipants) && parsed.allParticipants.length > 0 && parsed.schedules) {
+                        appState = {
+                            ...appState,
+                            ...parsed
+                        };
+                        ensureSelectedDayValid();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.error('Gagal memuat state:', e);
+            }
+
+            appState.allParticipants = [...DEFAULT_TEACHERS];
+            appState.schedules = buildInitialSchedules(appState.allParticipants);
+            appState.selectedDayId = '2026-12-26';
+            saveAppState(false);
+        }
+
+        function serializeCompactState() {
+            const isDefaultList =
+                appState.allParticipants.length === DEFAULT_TEACHERS.length &&
+                appState.allParticipants.every((v, i) => v === DEFAULT_TEACHERS[i]);
+
+            const nameToIdx = new Map();
+            appState.allParticipants.forEach((name, idx) => nameToIdx.set(name, idx));
+
+            const encodeSched = (list) => list.map(d => [
+                d.quota,
+                d.assigned.map(name => nameToIdx.has(name) ? nameToIdx.get(name) : name)
+            ]);
+
+            return {
+                v: 2,
+                p: isDefaultList ? null : appState.allParticipants,
+                s: appState.activeScheme === 'option1' ? 1 : 2,
+                o1: encodeSched(appState.schedules.option1),
+                o2: encodeSched(appState.schedules.option2)
+            };
+        }
+
+        function applyCompactState(compact) {
+            if (!compact) return;
+            if (Array.isArray(compact.allParticipants) && compact.schedules) {
+                appState = { ...appState, ...compact };
+                ensureSelectedDayValid();
+                return;
+            }
+
+            if (compact.v === 2) {
+                const teachers = Array.isArray(compact.p) && compact.p.length > 0
+                    ? compact.p
+                    : [...DEFAULT_TEACHERS];
+
+                const decodeSched = (encodedArr) => BASE_DAYS.map((base, idx) => {
+                    const row = Array.isArray(encodedArr) && encodedArr[idx] ? encodedArr[idx] : [5, []];
+                    const quota = typeof row[0] === 'number' ? row[0] : 5;
+                    const assigned = Array.isArray(row[1])
+                        ? row[1].map(item => typeof item === 'number' ? (teachers[item] || '') : String(item)).filter(Boolean)
+                        : [];
+                    return { ...base, quota, assigned };
+                });
+
+                appState.allParticipants = teachers;
+                appState.activeScheme = compact.s === 2 ? 'option2' : 'option1';
+                appState.schedules = {
+                    option1: decodeSched(compact.o1),
+                    option2: decodeSched(compact.o2)
+                };
+                ensureSelectedDayValid();
+            }
+        }
+
+        function saveAppState(syncToCloud = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error('Gagal menyimpan state:', e);
+            }
+            if (syncToCloud && supabaseClient) {
+                clearTimeout(syncDebounceTimer);
+                syncDebounceTimer = setTimeout(() => {
+                    pushStateToSupabase();
+                }, 1500);
+            }
+        }
+
+        // -------------------- 3B. INTEGRASI SUPABASE CLOUD (MINIM EGRESS) --------------------
+        function loadSupabaseConfig() {
+            try {
+                const raw = localStorage.getItem(SUPABASE_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    supabaseConfig = { ...supabaseConfig, ...parsed };
+                }
+            } catch (e) {}
+        }
+
+        function updateCloudBadge(status, label) {
+            const dot = document.getElementById('cloudDot');
+            const text = document.getElementById('labelCloudStatus');
+            if (!dot || !text) return;
+            text.textContent = label;
+            if (status === 'connected') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            } else if (status === 'error') {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+            }
+        }
+
+        async function initSupabaseConnection() {
+            loadSupabaseConfig();
+            if (!supabaseConfig.url || !supabaseConfig.key || !window.supabase) {
+                updateCloudBadge('local', 'Cloud: Lokal');
+                return;
+            }
+
+            try {
+                supabaseClient = window.supabase.createClient(supabaseConfig.url, supabaseConfig.key, {
+                    realtime: { params: { eventsPerSecond: 2 } }
+                });
+                updateCloudBadge('connected', supabaseConfig.syncMode === 'eco' ? 'Cloud: Hemat' : 'Cloud: Live');
+
+                await pullFromSupabaseIfChanged();
+
+                if (supabaseChannel) {
+                    supabaseClient.removeChannel(supabaseChannel);
+                    supabaseChannel = null;
+                }
+
+                if (supabaseConfig.syncMode === 'realtime') {
+                    supabaseChannel = supabaseClient
+                        .channel('piket_rt_' + supabaseConfig.roomId)
+                        .on(
+                            'postgres_changes',
+                            {
+                                event: 'UPDATE',
+                                schema: 'public',
+                                table: 'piket_state',
+                                filter: `id=eq.${supabaseConfig.roomId}`
+                            },
+                            (payload) => {
+                                if (!isSpinning && payload.new && payload.new.state_data) {
+                                    const incomingStr = JSON.stringify(payload.new.state_data);
+                                    if (incomingStr !== lastSyncedHash) {
+                                        lastSyncedHash = incomingStr;
+                                        lastCloudUpdatedAt = payload.new.updated_at || null;
+                                        applyCompactState(payload.new.state_data);
+                                        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                                        renderAllUI();
+                                    }
+                                }
+                            }
+                        )
+                        .subscribe();
+                }
+            } catch (err) {
+                console.error('Supabase init error:', err);
+                updateCloudBadge('error', 'Cloud: Error');
+            }
+        }
+
+        async function pullFromSupabaseIfChanged(forceNotify = false) {
+            if (!supabaseClient) return;
+            try {
+                const { data: meta, error: metaErr } = await supabaseClient
+                    .from('piket_state')
+                    .select('updated_at')
+                    .eq('id', supabaseConfig.roomId)
+                    .maybeSingle();
+
+                if (metaErr) {
+                    updateCloudBadge('error', 'Cloud: Gagal');
+                    return;
+                }
+
+                if (!meta) {
+                    await pushStateToSupabase();
+                    return;
+                }
+
+                if (lastCloudUpdatedAt && meta.updated_at === lastCloudUpdatedAt) {
+                    if (forceNotify) showToast('Jadwal sudah paling baru (0 KB egress).');
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from('piket_state')
+                    .select('state_data, updated_at')
+                    .eq('id', supabaseConfig.roomId)
+                    .maybeSingle();
+
+                if (!error && data && data.state_data) {
+                    lastCloudUpdatedAt = data.updated_at;
+                    lastSyncedHash = JSON.stringify(data.state_data);
+                    applyCompactState(data.state_data);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                    renderAllUI();
+                    if (forceNotify) showToast('Data jadwal berhasil disinkronkan dari cloud.');
+                }
+            } catch (e) {
+                console.error('Pull error:', e);
+            }
+        }
+
+        async function pushStateToSupabase() {
+            if (!supabaseClient) return;
+            try {
+                const compactPayload = serializeCompactState();
+                const payloadStr = JSON.stringify(compactPayload);
+
+                if (payloadStr === lastSyncedHash) return;
+
+                const nowIso = new Date().toISOString();
+                const { error } = await supabaseClient
+                    .from('piket_state')
+                    .upsert(
+                        {
+                            id: supabaseConfig.roomId,
+                            state_data: compactPayload,
+                            updated_at: nowIso
+                        },
+                        { onConflict: 'id', returning: 'minimal' }
+                    );
+
+                if (error) {
+                    console.error('Gagal sync ke Supabase:', error.message);
+                    updateCloudBadge('error', 'Cloud: Gagal Sync');
+                } else {
+                    lastSyncedHash = payloadStr;
+                    lastCloudUpdatedAt = nowIso;
+                    updateCloudBadge('connected', supabaseConfig.syncMode === 'eco' ? 'Cloud: Hemat' : 'Cloud: Live');
+                }
+            } catch (e) {
+                console.error('Error push Supabase:', e);
+            }
+        }
+
+        function manualPullFromSupabase() {
+            if (!supabaseClient) {
+                showToast('Hubungkan Supabase terlebih dahulu.');
+                return;
+            }
+            pullFromSupabaseIfChanged(true);
+        }
+
+        function openSupabaseModal() {
+            document.getElementById('inputSupabaseUrl').value = supabaseConfig.url || '';
+            document.getElementById('inputSupabaseKey').value = supabaseConfig.key || '';
+            document.getElementById('inputSupabaseRoom').value = supabaseConfig.roomId || 'smpn1_pabedilan_2026';
+            document.getElementById('inputSupabaseMode').value = supabaseConfig.syncMode || 'eco';
+
+            const bytes = new Blob([JSON.stringify(serializeCompactState())]).size;
+            const estEl = document.getElementById('egressStatsLabel');
+            if (estEl) estEl.textContent = `Ukuran paket ringkas: ${(bytes / 1024).toFixed(2)} KB`;
+
+            openModal('supabaseModal');
+        }
+
+        async function saveSupabaseConfig() {
+            const url = document.getElementById('inputSupabaseUrl').value.trim();
+            const key = document.getElementById('inputSupabaseKey').value.trim();
+            const roomId = document.getElementById('inputSupabaseRoom').value.trim() || 'smpn1_pabedilan_2026';
+            const syncMode = document.getElementById('inputSupabaseMode').value || 'eco';
+
+            if (!url || !key) {
+                showToast('Isi Project URL dan Anon Public Key Supabase!');
+                return;
+            }
+
+            supabaseConfig = { url, key, roomId, syncMode };
+            lastCloudUpdatedAt = null;
+            lastSyncedHash = '';
+            localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(supabaseConfig));
+            closeModal('supabaseModal');
+            showToast('Menghubungkan ke Supabase...');
+            await initSupabaseConnection();
+        }
+
+        function disconnectSupabase() {
+            supabaseConfig = { url: '', key: '', roomId: 'smpn1_pabedilan_2026', syncMode: 'eco' };
+            localStorage.removeItem(SUPABASE_CONFIG_KEY);
+            if (supabaseClient && supabaseChannel) {
+                supabaseClient.removeChannel(supabaseChannel);
+            }
+            supabaseClient = null;
+            supabaseChannel = null;
+            lastCloudUpdatedAt = null;
+            lastSyncedHash = '';
+            updateCloudBadge('local', 'Cloud: Lokal');
+            closeModal('supabaseModal');
+            showToast('Koneksi Supabase diputuskan (kembali ke mode lokal).');
+        }
+
+        // -------------------- 4. WEB AUDIO API --------------------
+        function ensureAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) audioCtx = new AudioContext();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {}
+        }
+
+        function playTickSound() {
+            if (!appState.soundEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.035);
+                gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        function playWinChime() {
+            if (!appState.soundEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const t0 = audioCtx.currentTime + idx * 0.08;
+                    osc.frequency.setValueAtTime(freq, t0);
+                    gain.gain.setValueAtTime(0.18, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.32);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.33);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            saveAppState(false);
+            renderSoundButton();
+            refreshIcons();
+            if (appState.soundEnabled) playTickSound();
+        }
+
+        // -------------------- 5. LOGIKA POOL & JADWAL --------------------
+        function getActiveSchedule() {
+            return appState.activeScheme === 'option1'
+                ? appState.schedules.option1
+                : appState.schedules.option2;
+        }
+
+        function getRemainingPool() {
+            const schedule = getActiveSchedule();
+            const used = new Set();
+
+            if (appState.activeScheme === 'option1') {
+                schedule.forEach(d => d.assigned.forEach(name => used.add(name)));
+            } else {
+                const poolMonth = appState.option2ActivePool;
+                schedule
+                    .filter(d => d.month === poolMonth)
+                    .forEach(d => d.assigned.forEach(name => used.add(name)));
+            }
+
+            return appState.allParticipants.filter(name => !used.has(name));
+        }
+
+        function getAvailableDaysForSpin() {
+            const schedule = getActiveSchedule();
+            if (appState.activeScheme === 'option1') {
+                return schedule.filter(d => d.assigned.length < d.quota);
+            }
+            return schedule.filter(d => d.month === appState.option2ActivePool && d.assigned.length < d.quota);
+        }
+
+        function ensureSelectedDayValid() {
+            const avail = getAvailableDaysForSpin();
+            if (avail.length > 0 && !avail.some(d => d.id === appState.selectedDayId)) {
+                appState.selectedDayId = avail[0].id;
+            }
+        }
+
+        function selectCallerTeacher(teacherName) {
+            if (isSpinning) return;
+            appState.selectedCaller = teacherName;
+            saveAppState(false);
+            drawWheel();
+        }
+
+        // -------------------- 6. CANVAS RODA PUTAR --------------------
+        function setupCanvasObserver() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas || !canvas.parentElement) return;
+            const resize = () => {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const size = Math.max(240, rect.width);
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = size * dpr;
+                canvas.height = size * dpr;
+                drawWheel();
+            };
+            resize();
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(resize);
+                ro.observe(canvas.parentElement);
+            } else {
+                window.addEventListener('resize', resize);
+            }
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const radius = Math.max(20, Math.min(cx, cy) - 8);
+
+            ctx.clearRect(0, 0, w, h);
+
+            const candidates = getRemainingPool();
+            const count = candidates.length;
+
+            if (count === 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#0369a1';
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `800 ${Math.max(14, radius * 0.11)}px Inter, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('SELESAI!', cx, cy - radius * 0.34);
+                ctx.font = `500 ${Math.max(11, radius * 0.062)}px Inter, sans-serif`;
+                ctx.fillText('Seluruh kuota pool terisi', cx, cy + radius * 0.36);
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / count;
+
+            for (let i = 0; i < count; i++) {
+                const start = currentWheelAngle + i * sliceAngle;
+                const end = start + sliceAngle;
+                const name = candidates[i];
+                const isHighlightedCaller = appState.selectedCaller && name === appState.selectedCaller;
+
+                let colorIdx = i % WHEEL_PALETTE.length;
+                if (i === count - 1 && colorIdx === 0 && count > 1) colorIdx = 1;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = isHighlightedCaller ? '#eab308' : WHEEL_PALETTE[colorIdx];
+                ctx.fill();
+
+                ctx.lineWidth = count > 35 ? 1 : 2;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(start + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = isHighlightedCaller ? '#0f172a' : '#ffffff';
+
+                let fontSize = radius * 0.048;
+                if (count > 42) fontSize = radius * 0.039;
+                else if (count > 24) fontSize = radius * 0.05;
+                else if (count > 12) fontSize = radius * 0.062;
+                else fontSize = radius * 0.075;
+
+                ctx.font = `600 ${Math.max(8, fontSize)}px Inter, sans-serif`;
+                const maxLen = count > 30 ? 18 : 23;
+                const label = name.length > maxLen ? name.slice(0, maxLen - 1) + '…' : name;
+                ctx.fillText(label, radius - radius * 0.075, 0);
+                ctx.restore();
+            }
+        }
+
+        // -------------------- 7. EKSEKUSI SPIN & ACAK TANGGAL --------------------
+        function triggerSpin(onFinished = null) {
+            if (isSpinning) return;
+
+            const candidates = getRemainingPool();
+            const availDays = getAvailableDaysForSpin();
+
+            if (candidates.length === 0 || availDays.length === 0) {
+                showToast('Semua kuota untuk pool ini sudah penuh!');
+                return;
+            }
+
+            const calledTeacher = (appState.selectedCaller && candidates.includes(appState.selectedCaller))
+                ? appState.selectedCaller
+                : null;
+
+            isSpinning = true;
+            updateButtonsDisabledState();
+            ensureAudio();
+
+            const duration = 6200;
+            const count = candidates.length;
+            const sliceAngle = (Math.PI * 2) / count;
+            const startAngle = currentWheelAngle;
+            const extraSpins = 3 * Math.PI * 2;
+
+            let totalRotation = 0;
+            if (calledTeacher) {
+                const targetIdx = candidates.indexOf(calledTeacher);
+                const centerTarget = (targetIdx + 0.5) * sliceAngle;
+                const desiredMod = ((Math.PI * 2) - centerTarget) % (Math.PI * 2);
+                const currentMod = ((startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                const delta = (desiredMod - currentMod + Math.PI * 2) % (Math.PI * 2);
+                totalRotation = extraSpins + delta;
+            } else {
+                totalRotation = extraSpins + Math.random() * Math.PI * 2;
+            }
+
+            const startTime = performance.now();
+            const rollerTextEl = document.getElementById('randomDateRollerText');
+            const rollerSubEl = document.getElementById('randomDateSubText');
+            let lastRollerStep = -1;
+
+            function frame(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 4);
+
+                currentWheelAngle = startAngle + totalRotation * ease;
+
+                const twoPi = Math.PI * 2;
+                const norm = ((twoPi - (currentWheelAngle % twoPi)) % twoPi + twoPi) % twoPi;
+                const tickIdx = Math.floor(norm / sliceAngle) % count;
+                if (tickIdx !== lastTickSlice) {
+                    lastTickSlice = tickIdx;
+                    playTickSound();
+                }
+
+                if (rollerTextEl) {
+                    const step = Math.floor(ease * 16);
+                    if (step !== lastRollerStep) {
+                        lastRollerStep = step;
+                        const previewDay = availDays[step % availDays.length];
+                        rollerTextEl.textContent = `${previewDay.dayName}, ${previewDay.dateStr}`;
+                        if (rollerSubEl) rollerSubEl.textContent = 'Mengacak tanggal piket...';
+                    }
+                }
+
+                drawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    isSpinning = false;
+
+                    const finalCount = candidates.length;
+                    const finalSlice = twoPi / finalCount;
+                    const finalNorm = ((twoPi - (currentWheelAngle % twoPi)) % twoPi + twoPi) % twoPi;
+                    const winIdx = Math.floor(finalNorm / finalSlice) % finalCount;
+                    const chosenTeacher = candidates[winIdx];
+
+                    const freshAvail = getAvailableDaysForSpin();
+                    const specialDay = freshAvail.find(d => d.id === SPECIAL_DAY_ID);
+                    let chosenDay = null;
+                    if (chosenTeacher === SPECIAL_TEACHER_NAME && specialDay) {
+                        chosenDay = specialDay;
+                    } else {
+                        const otherDays = freshAvail.filter(d => d.id !== SPECIAL_DAY_ID);
+                        const candidateDays = (otherDays.length > 0 && candidates.includes(SPECIAL_TEACHER_NAME) && specialDay && (specialDay.quota - specialDay.assigned.length) === 1)
+                            ? otherDays
+                            : freshAvail;
+                        chosenDay = candidateDays[Math.floor(Math.random() * candidateDays.length)];
+                    }
+
+                    if (chosenTeacher && chosenDay) {
+                        chosenDay.assigned.push(chosenTeacher);
+                        if (appState.selectedCaller === chosenTeacher) {
+                            appState.selectedCaller = '';
+                        }
+                        appState.selectedDayId = chosenDay.id;
+                        ensureSelectedDayValid();
+                        saveAppState();
+                        playWinChime();
+
+                        if (rollerTextEl) {
+                            rollerTextEl.textContent = `${chosenDay.dayName}, ${chosenDay.dateStr}`;
+                            if (rollerSubEl) rollerSubEl.textContent = `Waktu piket: 07.30 s.d. 14.00 WIB • Sisa slot: ${chosenDay.quota - chosenDay.assigned.length}`;
+                        }
+
+                        const resultBox = document.getElementById('lastResultBox');
+                        const winnerNameEl = document.getElementById('lastWinnerName');
+                        const winnerDateEl = document.getElementById('lastWinnerDate');
+                        if (resultBox && winnerNameEl && winnerDateEl) {
+                            winnerNameEl.textContent = chosenTeacher;
+                            winnerDateEl.textContent = `Jadwal Piket: ${chosenDay.dayName}, ${chosenDay.dateStr}`;
+                            resultBox.classList.remove('hidden');
+                        }
+
+                        if (typeof confetti === 'function') {
+                            confetti({ particleCount: 55, spread: 55, origin: { y: 0.65 } });
+                        }
+                    }
+
+                    renderAllUI();
+                    if (typeof onFinished === 'function') {
+                        onFinished();
+                    }
+                }
+            }
+
+            requestAnimationFrame(frame);
+        }
+
+        function removeAssignedTeacher(dayId, teacherName) {
+            if (isSpinning) return;
+            const schedule = getActiveSchedule();
+            const day = schedule.find(d => d.id === dayId);
+            if (!day) return;
+
+            const idx = day.assigned.indexOf(teacherName);
+            if (idx !== -1) {
+                day.assigned.splice(idx, 1);
+                ensureSelectedDayValid();
+                saveAppState();
+                renderAllUI();
+                showToast(`${teacherName} dikembalikan ke roda putar.`);
+            }
+        }
+
+        // -------------------- 8. SWITCH SKEMA & FILTER --------------------
+        function switchScheme(scheme) {
+            if (isSpinning) return;
+            appState.activeScheme = scheme;
+            appState.selectedCaller = '';
+            ensureSelectedDayValid();
+            saveAppState(false);
+            renderAllUI();
+        }
+
+        function switchOption2Pool(poolMonth) {
+            if (isSpinning) return;
+            appState.option2ActivePool = poolMonth;
+            appState.selectedCaller = '';
+            ensureSelectedDayValid();
+            saveAppState(false);
+            renderAllUI();
+        }
+
+        function setMonthFilter(filter) {
+            appState.monthFilter = filter;
+            renderMonthFilterButtons();
+            renderScheduleCards();
+        }
+
+        // -------------------- 9. RENDER UI --------------------
+        function renderAllUI() {
+            renderSoundButton();
+            renderSchemeButtons();
+            renderOption2PoolBar();
+            renderCallerSelect();
+            renderWheelRemainingCount();
+            renderMonthFilterButtons();
+            renderScheduleCards();
+            updateButtonsDisabledState();
+            drawWheel();
+        }
+
+        function renderSoundButton() {
+            const icon = document.getElementById('iconSound');
+            const label = document.getElementById('labelSound');
+            if (icon) {
+                icon.setAttribute('data-lucide', appState.soundEnabled ? 'volume-2' : 'volume-x');
+                icon.className = appState.soundEnabled ? 'w-4 h-4 text-sky-200' : 'w-4 h-4 text-slate-300';
+            }
+            if (label) {
+                label.textContent = appState.soundEnabled ? 'Suara: ON' : 'Suara: OFF';
+            }
+            const headerCount = document.getElementById('headerTotalTeachers');
+            if (headerCount) {
+                headerCount.textContent = appState.allParticipants.length;
+            }
+        }
+
+        function renderSchemeButtons() {
+            const btn1 = document.getElementById('btnSchemeOption1');
+            const btn2 = document.getElementById('btnSchemeOption2');
+            const badge1 = document.getElementById('badgeOption1Progress');
+            const badge2 = document.getElementById('badgeOption2Progress');
+            const totalTeachers = appState.allParticipants.length;
+
+            const filled1 = appState.schedules.option1.reduce((acc, d) => acc + d.assigned.length, 0);
+            const filled2 = appState.schedules.option2.reduce((acc, d) => acc + d.assigned.length, 0);
+
+            if (badge1) badge1.textContent = `${filled1} / ${totalTeachers}`;
+            if (badge2) badge2.textContent = `${filled2} / ${totalTeachers * 2}`;
+
+            if (btn1 && btn2) {
+                if (appState.activeScheme === 'option1') {
+                    btn1.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer bg-white text-sky-950 border-white shadow-md';
+                    btn2.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer bg-white/10 text-white border-white/20 hover:bg-white/15';
+                } else {
+                    btn1.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer bg-white/10 text-white border-white/20 hover:bg-white/15';
+                    btn2.className = 'p-3 rounded-xl border text-left transition flex items-center justify-between gap-3 cursor-pointer bg-white text-sky-950 border-white shadow-md';
+                }
+            }
+        }
+
+        function renderOption2PoolBar() {
+            const bar = document.getElementById('option2PoolBar');
+            const btnDec = document.getElementById('btnPoolDec');
+            const btnJan = document.getElementById('btnPoolJan');
+            const badgeDec = document.getElementById('poolDecCountBadge');
+            const badgeJan = document.getElementById('poolJanCountBadge');
+            const btnQuickJan = document.getElementById('btnQuickSwitchJan');
+
+            if (!bar) return;
+
+            if (appState.activeScheme === 'option1') {
+                bar.classList.add('hidden');
+                if (btnQuickJan) btnQuickJan.classList.add('hidden');
+                return;
+            }
+
+            bar.classList.remove('hidden');
+            const totalTeachers = appState.allParticipants.length;
+            const usedDec = appState.schedules.option2.filter(d => d.month === 'dec').reduce((acc, d) => acc + d.assigned.length, 0);
+            const usedJan = appState.schedules.option2.filter(d => d.month === 'jan').reduce((acc, d) => acc + d.assigned.length, 0);
+            const remDec = Math.max(0, totalTeachers - usedDec);
+            const remJan = Math.max(0, totalTeachers - usedJan);
+
+            if (badgeDec) badgeDec.textContent = remDec;
+            if (badgeJan) badgeJan.textContent = remJan;
+
+            if (btnDec && btnJan) {
+                if (appState.option2ActivePool === 'dec') {
+                    btnDec.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-sky-700 text-white shadow-sm';
+                    btnJan.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:bg-white/60';
+                } else {
+                    btnDec.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:bg-white/60';
+                    btnJan.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-sky-700 text-white shadow-sm';
+                }
+            }
+
+            if (btnQuickJan) {
+                if (appState.option2ActivePool === 'dec' && remDec === 0 && remJan > 0) {
+                    btnQuickJan.classList.remove('hidden');
+                } else {
+                    btnQuickJan.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderWheelRemainingCount() {
+            const remCountEl = document.getElementById('wheelRemainingCount');
+            if (remCountEl) {
+                remCountEl.textContent = getRemainingPool().length;
+            }
+        }
+
+        function renderCallerSelect() {
+            const select = document.getElementById('callerTeacherSelect');
+            if (!select) return;
+
+            const remaining = getRemainingPool();
+            if (appState.selectedCaller && !remaining.includes(appState.selectedCaller)) {
+                appState.selectedCaller = '';
+            }
+
+            select.innerHTML = `<option value="">-- Acak Nama dari Roda Putar (${remaining.length} Guru) --</option>`;
+            remaining.forEach((name, idx) => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = `${idx + 1}. ${name}`;
+                if (name === appState.selectedCaller) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        function renderMonthFilterButtons() {
+            const filters = [
+                { id: 'all', el: document.getElementById('filterBtnAll') },
+                { id: 'dec', el: document.getElementById('filterBtnDec') },
+                { id: 'jan', el: document.getElementById('filterBtnJan') }
+            ];
+            filters.forEach(f => {
+                if (!f.el) return;
+                if (appState.monthFilter === f.id) {
+                    f.el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-700 text-white';
+                } else {
+                    f.el.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+            });
+        }
+
+        function renderScheduleCards() {
+            const grid = document.getElementById('scheduleGrid');
+            if (!grid) return;
+
+            const schedule = getActiveSchedule();
+            const filtered = appState.monthFilter === 'all'
+                ? schedule
+                : schedule.filter(d => d.month === appState.monthFilter);
+
+            grid.innerHTML = '';
+
+            filtered.forEach(day => {
+                const isFull = day.assigned.length >= day.quota;
+                const isLastSelected = day.id === appState.selectedDayId && day.assigned.length > 0;
+                const useTwoCols = day.quota >= 8;
+
+                let cardBorder = 'border-sky-200/80';
+                if (isLastSelected) {
+                    cardBorder = 'border-sky-600 ring-2 ring-sky-500/25';
+                } else if (isFull) {
+                    cardBorder = 'border-emerald-300';
+                }
+
+                let slotsHtml = '';
+                for (let i = 0; i < day.quota; i++) {
+                    const teacher = day.assigned[i];
+                    if (teacher) {
+                        slotsHtml += `
+                            <div class="flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-xs">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-4 h-4 rounded-full bg-sky-700 text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                                        ${i + 1}
+                                    </span>
+                                    <span class="font-semibold text-slate-800 truncate" title="${escapeHtml(teacher)}">${escapeHtml(teacher)}</span>
+                                </div>
+                                <button onclick="removeAssignedTeacher('${day.id}', '${escapeJsString(teacher)}')" title="Keluarkan dari jadwal" class="text-slate-400 hover:text-rose-600 p-0.5 shrink-0 cursor-pointer no-print">
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        slotsHtml += `
+                            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-dashed border-slate-200 bg-slate-50/70 text-[11px] text-slate-400">
+                                <span class="w-4 h-4 rounded-full bg-slate-200 text-slate-500 text-[10px] font-bold flex items-center justify-center shrink-0">
+                                    ${i + 1}
+                                </span>
+                                <span class="italic">Slot kosong</span>
+                            </div>
+                        `;
+                    }
+                }
+
+                grid.innerHTML += `
+                    <div class="day-card bg-white rounded-2xl border ${cardBorder} p-4 shadow-sm flex flex-col gap-3">
+                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-bold uppercase tracking-wider ${day.month === 'dec' ? 'text-sky-700' : 'text-blue-700'}">
+                                        ${day.dayName}
+                                    </span>
+                                </div>
+                                <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${day.dateStr}</h3>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${isFull ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-900'}">
+                                ${day.assigned.length} / ${day.quota}
+                            </span>
+                        </div>
+
+                        <div class="grid ${useTwoCols ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'} gap-1.5">
+                            ${slotsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            refreshIcons();
+        }
+
+        function updateButtonsDisabledState() {
+            const noMore = getRemainingPool().length === 0 || getAvailableDaysForSpin().length === 0;
+            const btnCenter = document.getElementById('btnWheelCenter');
+            const btnSingle = document.getElementById('btnSpinSingle');
+
+            if (btnCenter) btnCenter.disabled = isSpinning || noMore;
+            if (btnSingle) btnSingle.disabled = isSpinning || noMore;
+        }
+
+        // -------------------- 10. MODAL MANAJEMEN NAMA & KUOTA --------------------
+        function openNamesModal() {
+            if (isSpinning) return;
+            const textarea = document.getElementById('bulkNamesTextarea');
+            if (textarea) {
+                textarea.value = appState.allParticipants.join('\n');
+                updateTextareaCount();
+            }
+            openModal('namesModal');
+        }
+
+        function updateTextareaCount() {
+            const textarea = document.getElementById('bulkNamesTextarea');
+            const countEl = document.getElementById('textareaTeacherCount');
+            if (!textarea || !countEl) return;
+            const lines = textarea.value
+                .split(/\r?\n/)
+                .map(s => s.trim())
+                .filter(Boolean);
+            countEl.textContent = lines.length;
+        }
+
+        function restoreDefaultTeachers() {
+            const textarea = document.getElementById('bulkNamesTextarea');
+            if (textarea) {
+                textarea.value = DEFAULT_TEACHERS.join('\n');
+                updateTextareaCount();
+            }
+        }
+
+        function saveBulkNames() {
+            const textarea = document.getElementById('bulkNamesTextarea');
+            if (!textarea) return;
+
+            const names = textarea.value
+                .split(/\r?\n/)
+                .map(line => line.replace(/^\s*\d+[\.\)\-\s]+/, '').trim())
+                .filter(Boolean);
+
+            if (names.length < 11) {
+                showToast('Minimal masukkan 11 nama guru!');
+                return;
+            }
+
+            const uniqueNames = [];
+            const seen = new Set();
+            names.forEach(n => {
+                if (!seen.has(n)) {
+                    seen.add(n);
+                    uniqueNames.push(n);
+                }
+            });
+
+            appState.allParticipants = uniqueNames;
+            appState.schedules = buildInitialSchedules(uniqueNames);
+            appState.selectedCaller = '';
+            appState.selectedDayId = '2026-12-26';
+            saveAppState();
+            closeModal('namesModal');
+            renderAllUI();
+            showToast(`Daftar ${uniqueNames.length} guru disimpan & kuota disesuaikan.`);
+        }
+
+        function openQuotaModal() {
+            if (isSpinning) return;
+            const container = document.getElementById('quotaInputsContainer');
+            const subtitle = document.getElementById('quotaModalSubtitle');
+            if (!container) return;
+
+            const schedule = getActiveSchedule();
+            const totalTeachers = appState.allParticipants.length;
+
+            if (subtitle) {
+                subtitle.textContent = appState.activeScheme === 'option1'
+                    ? `Total 11 hari harus berjumlah ${totalTeachers} guru.`
+                    : `Desember (5 hari) = ${totalTeachers} guru & Januari (6 hari) = ${totalTeachers} guru.`;
+            }
+
+            container.innerHTML = '';
+            schedule.forEach(day => {
+                container.innerHTML += `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-200 bg-slate-50/60">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">${day.dayName}, ${day.dateStr}</div>
+                            <div class="text-[11px] text-slate-500">Terisi saat ini: ${day.assigned.length} guru</div>
+                        </div>
+                        <input type="number" min="1" max="30" data-day-id="${day.id}" value="${day.quota}" oninput="validateQuotaInputs()"
+                            class="quota-input w-20 px-2.5 py-1.5 rounded-lg border border-slate-300 text-center font-bold text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                    </div>
+                `;
+            });
+
+            validateQuotaInputs();
+            openModal('quotaModal');
+        }
+
+        function validateQuotaInputs() {
+            const inputs = Array.from(document.querySelectorAll('.quota-input'));
+            const summary = document.getElementById('quotaValidationSummary');
+            const totalTeachers = appState.allParticipants.length;
+            if (!summary) return true;
+
+            if (appState.activeScheme === 'option1') {
+                const sum = inputs.reduce((acc, inp) => acc + (parseInt(inp.value, 10) || 0), 0);
+                const valid = sum === totalTeachers;
+                summary.textContent = `Total Kuota: ${sum} / ${totalTeachers} Guru`;
+                summary.className = valid ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-rose-600';
+                return valid;
+            } else {
+                const schedule = getActiveSchedule();
+                let sumDec = 0;
+                let sumJan = 0;
+                inputs.forEach(inp => {
+                    const day = schedule.find(d => d.id === inp.dataset.dayId);
+                    const val = parseInt(inp.value, 10) || 0;
+                    if (day && day.month === 'dec') sumDec += val;
+                    else sumJan += val;
+                });
+                const valid = sumDec === totalTeachers && sumJan === totalTeachers;
+                summary.textContent = `Des: ${sumDec}/${totalTeachers} | Jan: ${sumJan}/${totalTeachers}`;
+                summary.className = valid ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-rose-600';
+                return valid;
+            }
+        }
+
+        function saveQuotas() {
+            if (!validateQuotaInputs()) {
+                showToast('Jumlah kuota belum sesuai dengan total guru!');
+                return;
+            }
+
+            const schedule = getActiveSchedule();
+            const inputs = Array.from(document.querySelectorAll('.quota-input'));
+            inputs.forEach(inp => {
+                const day = schedule.find(d => d.id === inp.dataset.dayId);
+                const newQuota = Math.max(1, parseInt(inp.value, 10) || 1);
+                if (day) {
+                    day.quota = newQuota;
+                    if (day.assigned.length > newQuota) {
+                        day.assigned = day.assigned.slice(0, newQuota);
+                    }
+                }
+            });
+
+            ensureSelectedDayValid();
+            saveAppState();
+            closeModal('quotaModal');
+            renderAllUI();
+            showToast('Kuota harian berhasil diperbarui.');
+        }
+
+        function confirmResetSchedule() {
+            if (isSpinning) return;
+            const title = document.getElementById('confirmModalTitle');
+            const msg = document.getElementById('confirmModalMessage');
+            const yesBtn = document.getElementById('confirmModalYesBtn');
+
+            if (title) title.textContent = 'Reset Seluruh Jadwal?';
+            if (msg) msg.textContent = 'Semua hasil undian pada Opsi 1 dan Opsi 2 akan dikosongkan kembali (daftar nama guru tetap tersimpan).';
+            if (yesBtn) {
+                yesBtn.onclick = () => {
+                    appState.schedules = buildInitialSchedules(appState.allParticipants);
+                    appState.selectedCaller = '';
+                    appState.selectedDayId = '2026-12-26';
+                    const resultBox = document.getElementById('lastResultBox');
+                    if (resultBox) resultBox.classList.add('hidden');
+                    const rollerText = document.getElementById('randomDateRollerText');
+                    const rollerSub = document.getElementById('randomDateSubText');
+                    if (rollerText) rollerText.textContent = 'Siap Mengacak Tanggal';
+                    if (rollerSub) rollerSub.textContent = 'Waktu piket: 07.30 s.d. 14.00 WIB';
+                    saveAppState();
+                    closeModal('confirmModal');
+                    renderAllUI();
+                    showToast('Jadwal piket berhasil direset ke kondisi awal.');
+                };
+            }
+            openModal('confirmModal');
+        }
+
+        // -------------------- 11. EXPORT CSV & CETAK RESMI --------------------
+        function exportCSV() {
+            const schedule = getActiveSchedule();
+            const schemeLabel = appState.activeScheme === 'option1'
+                ? 'Opsi 1 - Total 11 Hari untuk 53 Guru'
+                : 'Opsi 2 - Terpisah Per Bulan (Des 53 & Jan 53)';
+
+            let csv = '\uFEFF';
+            csv += 'JADWAL PIKET LIBUR SEMESTER GANJIL - SMP NEGERI 1 PABEDILAN\n';
+            csv += 'Jl. Mayjend Sutoyo No.159 Pabedilankulon Pabedilan 45193\n';
+            csv += 'Waktu piket: 07.30 s.d. 14.00 WIB\n';
+            csv += `Skema: ${schemeLabel}\n\n`;
+            csv += 'No,Hari,Tanggal,Kuota,Daftar Petugas Piket\n';
+
+            schedule.forEach((day, idx) => {
+                const names = day.assigned.length > 0 ? day.assigned.join(' | ') : '-';
+                csv += `${idx + 1},"${day.dayName}","${day.dateStr}",${day.quota},"${names.replace(/"/g, '""')}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Jadwal_Piket_SMPN1_Pabedilan_${appState.activeScheme}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File CSV jadwal piket berhasil diunduh.');
+        }
+
+        function printSchedule() {
+            const sub = document.getElementById('printSchemeSubtitle');
+            if (sub) {
+                sub.textContent = appState.activeScheme === 'option1'
+                    ? 'Skema: Pembagian 11 Hari Piket (26 Desember 2026 – 9 Januari 2027)'
+                    : 'Skema: Pembagian Terpisah Bulan Desember 2026 & Januari 2027';
+            }
+            window.print();
+        }
+
+        // -------------------- 12. UTILITAS MODAL, TOAST, & IKON --------------------
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastText');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeJsString(str) {
+            return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {}
+        }
+
+        async function initApp() {
+            loadAppState();
+            setupCanvasObserver();
+            renderAllUI();
+            refreshIcons();
+            await initSupabaseConnection();
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
